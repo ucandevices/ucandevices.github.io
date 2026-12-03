@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" viewBox="0 0 920 420" font-family="'Open Sans','Helvetica Neue',Arial,sans-serif" font-size="13">
+  <title>SENT 4-channel USB converter - one SENT channel (rev 3)</title>
+  <rect width="920" height="420" fill="#ffffff"/>
+  <defs>
+    <g id="gnd" stroke="#333" stroke-width="2" fill="none">
+      <line x1="-10" y1="0" x2="10" y2="0"/>
+      <line x1="-6" y1="4" x2="6" y2="4"/>
+      <line x1="-2" y1="8" x2="2" y2="8"/>
+    </g>
+  </defs>
+
+  <g stroke="#333" stroke-width="2" fill="none">
+    <!-- main SENT line -->
+    <line x1="48" y1="270" x2="440" y2="270"/>
+    <line x1="500" y1="270" x2="580" y2="270"/>
+    <line x1="640" y1="270" x2="900" y2="270"/>
+
+    <!-- test point -->
+    <line x1="100" y1="270" x2="100" y2="236"/>
+    <circle cx="100" cy="230" r="6" fill="#fff"/>
+
+    <!-- ESD PESD2CAN -->
+    <line x1="160" y1="270" x2="160" y2="296"/>
+    <polygon points="150,296 170,296 160,312" fill="#fff"/>
+    <polygon points="150,328 170,328 160,312" fill="#fff"/>
+    <line x1="150" y1="312" x2="170" y2="312"/>
+    <line x1="160" y1="328" x2="160" y2="350"/>
+
+    <!-- termination pull-up: U4 buffer + R12 -->
+    <polygon points="190,62 190,102 228,82" fill="#fff"/>
+    <line x1="176" y1="82" x2="190" y2="82"/>
+    <line x1="209" y1="72" x2="209" y2="46"/>
+    <line x1="228" y1="82" x2="250" y2="82"/>
+    <line x1="250" y1="82" x2="250" y2="130"/>
+    <rect x="242" y="130" width="16" height="56" fill="#fff"/>
+    <line x1="250" y1="186" x2="250" y2="270"/>
+
+    <!-- TX driver: U5 buffer + R11 -->
+    <polygon points="340,62 340,102 378,82" fill="#fff"/>
+    <line x1="318" y1="82" x2="340" y2="82"/>
+    <line x1="359" y1="72" x2="359" y2="52"/>
+    <circle cx="359" cy="48" r="4" fill="#fff"/>
+    <line x1="359" y1="44" x2="359" y2="36"/>
+    <line x1="378" y1="82" x2="400" y2="82"/>
+    <line x1="400" y1="82" x2="400" y2="130"/>
+    <rect x="392" y="130" width="16" height="56" fill="#fff"/>
+    <line x1="400" y1="186" x2="400" y2="270"/>
+
+    <!-- R13 510R -->
+    <rect x="440" y="262" width="60" height="16" fill="#fff"/>
+
+    <!-- C15 2.2 nF + Q1 -->
+    <line x1="540" y1="270" x2="540" y2="296"/>
+    <line x1="526" y1="296" x2="554" y2="296"/>
+    <line x1="526" y1="304" x2="554" y2="304"/>
+    <line x1="540" y1="304" x2="540" y2="326"/>
+    <!-- Q1 NMOS as switch -->
+    <line x1="540" y1="326" x2="552" y2="326"/>
+    <line x1="552" y1="320" x2="552" y2="360"/>
+    <line x1="546" y1="322" x2="546" y2="358"/>
+    <line x1="552" y1="354" x2="540" y2="354"/>
+    <line x1="540" y1="354" x2="540" y2="376"/>
+    <line x1="546" y1="340" x2="520" y2="340"/>
+
+    <!-- R14 33k -->
+    <rect x="580" y="262" width="60" height="16" fill="#fff"/>
+
+    <!-- C16 33 pF -->
+    <line x1="680" y1="270" x2="680" y2="300"/>
+    <line x1="666" y1="300" x2="694" y2="300"/>
+    <line x1="666" y1="308" x2="694" y2="308"/>
+    <line x1="680" y1="308" x2="680" y2="350"/>
+
+    <!-- R15 56k -->
+    <line x1="730" y1="270" x2="730" y2="290"/>
+    <rect x="722" y="290" width="16" height="44" fill="#fff"/>
+    <line x1="730" y1="334" x2="730" y2="350"/>
+
+    <!-- BAT54C clamp to +3.3 V -->
+    <line x1="780" y1="270" x2="780" y2="244"/>
+    <polygon points="770,244 790,244 780,228" fill="#fff"/>
+    <line x1="770" y1="228" x2="790" y2="228"/>
+    <line x1="780" y1="228" x2="780" y2="204"/>
+    <line x1="770" y1="204" x2="790" y2="204"/>
+  </g>
+
+  <!-- junction dots -->
+  <g fill="#333">
+    <circle cx="100" cy="270" r="4"/>
+    <circle cx="160" cy="270" r="4"/>
+    <circle cx="250" cy="270" r="4"/>
+    <circle cx="400" cy="270" r="4"/>
+    <circle cx="540" cy="270" r="4"/>
+    <circle cx="680" cy="270" r="4"/>
+    <circle cx="730" cy="270" r="4"/>
+    <circle cx="780" cy="270" r="4"/>
+  </g>
+
+  <!-- terminal -->
+  <circle cx="40" cy="270" r="8" fill="#fff" stroke="#f05f40" stroke-width="3"/>
+
+  <!-- grounds -->
+  <use href="#gnd" x="160" y="350"/>
+  <use href="#gnd" x="540" y="376"/>
+  <use href="#gnd" x="680" y="350"/>
+  <use href="#gnd" x="730" y="350"/>
+
+  <!-- labels -->
+  <g fill="#222">
+    <text x="20" y="300" font-weight="bold">SENTn</text>
+    <text x="16" y="316" font-size="11" fill="#666">J1 / J2</text>
+    <text x="84" y="214" font-size="11">TP</text>
+
+    <text x="104" y="384" font-size="12">D2 / D20</text>
+    <text x="104" y="398" font-size="12">PESD2CAN ESD</text>
+
+    <text x="172" y="86" text-anchor="end" font-size="12">+5 V</text>
+    <text x="209" y="40" text-anchor="middle" font-size="12">TERM_EN</text>
+    <text x="150" y="120" font-size="11" fill="#666">U4 74LV1T126</text>
+    <text x="264" y="154" font-weight="bold">R12</text>
+    <text x="264" y="170">10 kΩ</text>
+
+    <text x="314" y="86" text-anchor="end" font-size="12">SENT_TX</text>
+    <text x="359" y="30" text-anchor="middle" font-size="12">TX_EN</text>
+    <text x="300" y="120" font-size="11" fill="#666">U5 74LV1T125</text>
+    <text x="414" y="154" font-weight="bold">R11</text>
+    <text x="414" y="170">680 Ω</text>
+
+    <text x="470" y="240" text-anchor="middle" font-weight="bold">R13</text>
+    <text x="470" y="255" text-anchor="middle">510 Ω</text>
+
+    <text x="560" y="296" font-weight="bold">C15</text>
+    <text x="560" y="312">2.2 nF</text>
+    <text x="560" y="344" font-size="12">Q1 2N7002</text>
+    <text x="516" y="344" text-anchor="end" font-size="12">TERM_EN</text>
+
+    <text x="610" y="240" text-anchor="middle" font-weight="bold">R14</text>
+    <text x="610" y="255" text-anchor="middle">33 kΩ</text>
+
+    <text x="666" y="330" text-anchor="end" font-weight="bold">C16</text>
+    <text x="666" y="346" text-anchor="end">33 pF</text>
+    <text x="744" y="310" font-weight="bold">R15</text>
+    <text x="744" y="326">56 kΩ</text>
+
+    <text x="780" y="196" text-anchor="middle" font-size="12">+3.3 V</text>
+    <text x="796" y="242" font-size="11" fill="#666">D23/D24</text>
+    <text x="796" y="256" font-size="11" fill="#666">BAT54C</text>
+
+    <text x="910" y="292" text-anchor="end" font-size="12">to MCU (SENT_RX)</text>
+    <text x="910" y="306" text-anchor="end" font-size="11" fill="#666">TIM2 capture</text>
+
+    <text x="440" y="398" font-size="11" fill="#666">Termination on: U4 drives R12 to +5 V and Q1 connects C15 to GND.</text>
+    <text x="440" y="412" font-size="11" fill="#666">Termination off: U4 output high-Z, Q1 open. Reference designators of CH1.</text>
+  </g>
+</svg>

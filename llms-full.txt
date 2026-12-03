@@ -122,6 +122,36 @@ Canonical URL: https://ucandevices.github.io/sentusb.html
 GitHub: https://github.com/ucandevices/SENTToUSB
 Price: about USD 23 on Tindie, EUR 22 on Lectronz.
 
+### 4-channel variant (rev 3)
+
+Own page: https://ucandevices.github.io/sent4ch.html. The rest of this
+section describes the original 1-channel dongle.
+
+- MCU STM32C071, USB-C, USB 2.0 FS CDC virtual COM port (SLCAN-style text
+  protocol), no crystal; built-in USB DFU bootloader for firmware updates
+- 4 independent bidirectional SENT channels (SAE J2716), each RX (decode)
+  or TX (emulate a sensor)
+- Tick 3-90 us, 3-8 data nibbles, both CRC modes, selectable CRC seed,
+  legacy CRC; automatic format learning per channel
+- Switchable termination per channel (10 kOhm pull-up + 2.2 nF), modes
+  Auto / On / Off; listen-only mode for passive monitoring of a live
+  ECU-sensor link
+- TX: push-pull 3-state buffer with 680 Ohm series resistor (J2716 edge
+  rate), measured tick accuracy 0.07 %
+- RX front end per channel: 510 Ohm + 2.2 nF (switched), 33 k / 56 k
+  divider with 33 pF, Schottky clamp to 3.3 V; PESD2CAN ESD on each line
+- Sensor supply VS on the terminals: 5 V from USB through a current-limited
+  load switch, or external 5-16 V on J4 EXT; VS voltage and current
+  measured and reported
+- 3.81 mm screw terminals. J1: GND, SENT2, VS, GND, SENT1, VS;
+  J2: GND, SENT4, VS, GND, SENT3, VS; J4: EXT, EXT, GND, GND.
+  Test point on each SENT line. Board size 62 x 40 mm
+- Status LED: off = no USB / bootloader, on = ready, short flicker = frames
+  received, fast 4 Hz blink = sensor supply fault
+- Host software: sent_viewer.py v2.0 (GUI, 1 or 4 channels), Python
+  library + CLI `sentusb` (with emulator and self-test), MCP server for AI
+  agents
+
 ### What it is
 
 The SENT USB Converter decodes SAE J2716 / ISO 21097 SENT automotive sensor
