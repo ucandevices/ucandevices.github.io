@@ -213,29 +213,16 @@
   <li>Sensor supply on the terminals: 5 V from USB through a current-limited load switch, or external 5–16 V on J4 (EXT)</li>
   <li>Sensor supply voltage and current measured and reported</li>
   <li>USB-C, USB 2.0 FS CDC virtual COM port (SLCAN-style text protocol), no driver needed</li>
-  <li>STM32C071, no crystal; firmware update over USB DFU</li>
-  <li>3.81 mm screw terminals, test point on each SENT line</li>
+  <li>Firmware upload over USB DFU</li>
   <li>Board size 62 × 40 mm</li>
 </ul>
 
 <div class="row">
-    <div class="col-sm-4"><a href="sentusb/sent4ch_top.jpg" title="Open full size"><img class="img-responsive" loading="lazy" decoding="async" src="sentusb/sent4ch_top.jpg" alt="4-channel SENT USB converter rev 3 - top side with screw terminals and USB-C" width="1200" height="904"></a></div>
-    <div class="col-sm-4"><a href="sentusb/sent4ch_top_front.jpg" title="Open full size"><img class="img-responsive" loading="lazy" decoding="async" src="sentusb/sent4ch_top_front.jpg" alt="4-channel SENT USB converter rev 3 - top side, pinout legend on the silkscreen" width="1200" height="904"></a></div>
-    <div class="col-sm-4"><a href="sentusb/sent4ch_bottom.jpg" title="Open full size"><img class="img-responsive" loading="lazy" decoding="async" src="sentusb/sent4ch_bottom.jpg" alt="4-channel SENT USB converter rev 3 - bottom side with terminal pin labels" width="1200" height="904"></a></div>
+    <div class="col-sm-6"><a href="sentusb/sent4ch_top.webp" title="Open full size"><img class="img-responsive" loading="lazy" decoding="async" src="sentusb/sent4ch_top.webp" alt="4-channel SENT USB converter rev 3 - top side with screw terminals and USB-C" width="1007" height="643"></a></div>
+    <div class="col-sm-6"><a href="sentusb/sent4ch_bottom.webp" title="Open full size"><img class="img-responsive" loading="lazy" decoding="async" src="sentusb/sent4ch_bottom.webp" alt="4-channel SENT USB converter rev 3 - bottom side with terminal pin labels" width="1009" height="646"></a></div>
 </div>
 
 <h2>Connections</h2>
-<p>Terminal pins, left to right as printed on the board:</p>
-<table class="table table-bordered table-condensed" style="max-width: 750px;">
-  <thead class="active">
-    <tr><th>Terminal</th><th>Pins</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>J1</td><td>GND, SENT2, VS, GND, SENT1, VS</td></tr>
-    <tr><td>J2</td><td>GND, SENT4, VS, GND, SENT3, VS</td></tr>
-    <tr><td>J4</td><td>EXT, EXT, GND, GND</td></tr>
-  </tbody>
-</table>
 <ul>
   <li><b>VS</b> is the sensor supply, common to all 4 channels: 5 V from USB when J4 is open, or the external voltage from J4 (5–16 V). An external 12 V reaches every VS pin, so do not use it with 5 V-only sensors.</li>
   <li>Use termination <b>On</b> (or Auto) for a sensor on the bench, <b>Off</b> / listen-only when tapping a live ECU–sensor link.</li>
@@ -292,7 +279,7 @@ Channels are numbered 1–4 as printed on the board. Only one program can have t
 </div>
 
 <h3>Python library: sentusb</h3>
-<p>Install from PyPI: <code>pip install sentusb</code>. Learn, read, capture with statistics and CSV, transmit in the background (emulate a sensor), termination and supply status, J2716 appendix H decoders (MLX90377 and others) and a board self-test.</p>
+<p>Install from PyPI: <code>pip install sentusb</code>. It controls everything the board does: switch each channel between RX and TX, set termination (Auto / On / Off) and listen-only, learn a sensor's format, read and capture frames with statistics and CSV, transmit in the background (emulate a sensor), read the sensor supply, decode with J2716 appendix H decoders (MLX90377 and others) and run a board self-test.</p>
 <pre class="listing">
 from sentusb import SentUSB, SentFormat
 
@@ -301,8 +288,12 @@ with SentUSB() as dev:                         # first converter found
     dev.learn(1)                               # find CH1's format and apply it
     res = dev.capture(2.0, decoder="mlx90377", csv_path="ch1.csv")
     print(res.summary())                       # fps, errors, value ranges
+    dev.set_termination(2, "off")              # termination: "auto", "on" or "off"
     dev.configure(4, SentFormat(3.0, 6, "data_only", 0x03))
-    dev.transmit(4, ["000000", "800000", "FFF000"], period_ms=5, duration_s=10)
+    job = dev.transmit(4, ["000000", "800000", "FFF000"], period_ms=5)   # CH4 to TX
+    ...
+    dev.stop_tx(4)                             # CH4 back to RX
+    print(dev.supply())                        # VS voltage, current, source
 </pre>
 <p>A software emulator (port <code>emu://4ch</code>) lets you try every tool without hardware.</p>
 
