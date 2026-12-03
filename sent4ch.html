@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Open-source 4-channel USB SENT (SAE J2716) converter. Decode or emulate up to 4 automotive sensors, switchable termination, listen-only, sensor supply with current measurement.">
+    <meta name="keywords" content="SENT USB converter, SAE J2716 USB, SENT protocol analyzer, SENT decoder, SENT sniffer, ISO 21097 USB, automotive sensor decoder, MAP sensor SENT, MLX90377 USB, J2716 single edge nibble transmission">
+    <meta name="author" content="uCanDevices">
+    <link rel="canonical" href="https://ucandevices.github.io/sent4ch.html">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="product">
+    <meta property="og:title" content="4-Channel SENT (SAE J2716) USB Converter">
+    <meta property="og:description" content="Open-source 4-channel USB SENT (SAE J2716) converter. Decode or emulate up to 4 automotive sensors, switchable termination, listen-only, sensor supply with current measurement.">
+    <meta property="og:url" content="https://ucandevices.github.io/sent4ch.html">
+    <meta property="og:image" content="https://ucandevices.github.io/sentusb/sent4ch_top.jpg">
+    <meta property="og:site_name" content="uCanDevices">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="4-Channel SENT (SAE J2716) USB Converter">
+    <meta name="twitter:description" content="Open-source 4-channel USB SENT (SAE J2716) converter. Decode or emulate up to 4 automotive sensors, switchable termination, listen-only, sensor supply with current measurement.">
+    <meta name="twitter:image" content="https://ucandevices.github.io/sentusb/sent4ch_top.jpg">
+
+    <title>4-Channel SENT (SAE J2716) USB Converter - Automotive Sensors</title>
+
+    <!-- BreadcrumbList structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ucandevices.github.io/"},
+        {"@type": "ListItem", "position": 2, "name": "SENT USB Converter", "item": "https://ucandevices.github.io/sentusb.html"},
+        {"@type": "ListItem", "position": 3, "name": "4 channels", "item": "https://ucandevices.github.io/sent4ch.html"}
+      ]
+    }
+    </script>
+
+    <!-- HowTo structured data - auto-detect an unknown SENT sensor -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "How to auto-detect an unknown SENT sensor with the uCanDevices SENT USB Converter",
+      "description": "Use Learn mode on the uCanDevices SENT (SAE J2716) USB Converter to auto-detect tick period, nibble count and CRC mode of an unknown sensor.",
+      "tool": [
+        {"@type": "HowToTool", "name": "uCanDevices SENT (SAE J2716) USB Converter"},
+        {"@type": "HowToTool", "name": "Any serial terminal (PuTTY, screen, minicom)"}
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Connect",
+          "text": "Wire the SENT sensor signal to the device RX pad and ground; supply the sensor with its required voltage. Plug the converter into a USB port. The device enumerates as a virtual COM port (COM3 on Windows, /dev/ttyACM0 on Linux)."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Open the serial port",
+          "text": "Open the virtual COM port at any baud rate - USB CDC ignores baud. Use line ending CR (0x0D)."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Start Learn mode",
+          "text": "Send the command t600104 followed by CR. The device replies with z and then streams 0x510 frames while searching for a lock."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Read the learned configuration",
+          "text": "Once locked, the device sends one 0x601 frame with DLC 4: bytes 0-1 are the tick in 0.1 us units little-endian, byte 2 is the nibble count (4, 6 or 8), byte 3 is the CRC mode (0 = DATA_ONLY, 1 = STATUS_AND_DATA)."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Resume normal RX with the learned configuration",
+          "text": "Send O followed by CR (or t600101 to explicitly start RX) and the device will stream decoded SENT frames on the configured CAN ID (default 0x510)."
+        }
+      ]
+    }
+    </script>
+
+    <!-- VideoObject structured data - YouTube intro video -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      "name": "SENT (SAE J2716) USB Converter introduction",
+      "description": "Introduction to the uCanDevices SENT USB Converter: decoding SAE J2716 / ISO 21097 automotive sensor signals over a USB virtual COM port, Learn mode for auto-detecting tick period and CRC mode, and TX mode for sensor simulation.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/C2tTHNFDXZ8/maxresdefault.jpg",
+      "uploadDate": "2024-01-01",
+      "embedUrl": "https://www.youtube.com/embed/C2tTHNFDXZ8",
+      "contentUrl": "https://www.youtube.com/watch?v=C2tTHNFDXZ8",
+      "publisher": {
+        "@type": "Organization",
+        "name": "uCanDevices",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ucandevices.github.io/favicon.ico"
+        }
+      }
+    }
+    </script>
+    <!-- Bootstrap Core CSS -->
+    <link rel="stylesheet" href="css/bootstrap.min.css" type="text/css">
+
+    <!-- Custom Fonts -->
+    <link rel="stylesheet" href="font-awesome/css/font-awesome.min.css" type="text/css">
+
+    <!-- Plugin CSS -->
+    <link rel="stylesheet" href="css/animate.min.css" type="text/css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/creative.css" type="text/css">
+    <link rel="stylesheet" href="css/simple-sidebar.css" type="text/css">
+
+
+<!-- Google tag (gtag.js) - GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZBYPZF7RV0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZBYPZF7RV0', { 'anonymize_ip': true });
+</script>
+</head>
+
+<body id="page-top">
+	<nav id="mainNav" class="navbar navbar-default navbar-fixed-top">
+    <div class="container-fluid">
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand page-scroll" href="index.html" title="uCanDevices - USB CAN, LIN and SENT converters">uCanDevices</a>
+        </div>
+        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+            <ul class="nav navbar-nav navbar-right">
+                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">Products <span class="caret"></span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="uccb.html">USB CAN Converter</a></li>
+                        <li><a href="cfuc.html">CANFD / CAN USB Converter</a></li>
+                        <li><a href="ulc.html">USB LIN Converter</a></li>
+                        <li><a href="sentusb.html">SENT USB Converter</a></li>
+                        <li><a href="sent4ch.html">SENT USB Converter 4CH</a></li>
+                        <li><a href="cec.html">CAN Log/Eth Converter</a></li>
+                        <li><a href="mpcie_uccb.html">USB CAN Converter mPCIe</a></li>
+                        <li><a href="iolink.html">IO-Link USB/Ethernet Converter</a></li>
+                        <li><a href="servo.html">USB Servo Controller</a></li>
+                    </ul>
+                </li>
+                <li><a class="page-scroll" href="buy.html">Buy</a></li>
+                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">GitHub <span class="caret"></span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="https://github.com/UsbCANConverter-UCCbasic" rel="noopener">USB CAN Converter</a></li>
+                        <li><a href="https://github.com/ucandevices/CFDC_embedded" rel="noopener">CANFD / CAN USB Converter</a></li>
+                        <li><a href="https://github.com/uCAN-LIN/LinUSBConverter" rel="noopener">USB LIN Converter</a></li>
+                        <li><a href="https://github.com/ucandevices/SENTToUSB" rel="noopener">SENT USB Converter</a></li>
+                        <li><a href="https://github.com/CanEthernetConverter" rel="noopener">CAN Log/Eth Converter</a></li>
+                        <li><a href="https://github.com/UsbCANConverter-UCCbasic/uCCB-mPICe" rel="noopener">USB CAN Converter mPCIe</a></li>
+                        <li><a href="https://github.com/ucandevices/IO-LINK-Covnerter" rel="noopener">IO-Link USB/Ethernet Converter</a></li>
+                        <li><a href="https://github.com/ucandevices/UsbServoController" rel="noopener">USB Servo Controller</a></li>
+                    </ul>
+                </li>
+                <li><a class="page-scroll" href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+    <section id="services">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <h1 class="section-heading">4-Channel SENT (SAE J2716) USB Converter</h1>
+                    <p class="lead">Four independent bidirectional SENT channels on one USB-C port. Decode sensors or emulate them for ECU bench testing.</p>
+                    <p>
+                        <a class="btn btn-default btn-lg" href="mailto:devices.ucan@gmail.com">Ask about availability</a>
+                        <a class="btn btn-default btn-lg" href="https://github.com/ucandevices/SENTToUSB/tree/four-channel" target="_blank" rel="noopener">Source on GitHub</a>
+                        <a class="btn btn-default btn-lg" href="https://github.com/ucandevices/SENTToUSB/releases/tag/v2.0-4ch" target="_blank" rel="noopener">Download (Releases)</a>
+                    </p>
+                    <p>Need only one channel? See the <a href="sentusb.html">1-channel SENT USB Converter</a>.</p>
+                    <hr class="primary">
+                </div>
+            </div>
+        </div>
+
+        <div class="container-fluid">
+            <nav aria-label="Breadcrumb" class="breadcrumb-nav" style="margin: 10px 0; font-size: 90%;">
+                <a href="index.html">Home</a> &rsaquo; <a href="sentusb.html">SENT USB Converter</a> &rsaquo; <span aria-current="page">4 channels</span>
+            </nav>
+
+<p style="text-align:justify; font-size:75%">
+    Product and its documentation is supplied on an as-is basis and no warranty as to their suitability for any particular purpose is either made or implied. Producer will not accept any claim for damages howsoever arising as a result of use or failure of this product. This product is not intended for use in any medical appliance, device or system in which the failure of the product might reasonably be expected to result in personal injury.
+</p>
+
+<h2>Features</h2>
+<p>Four independent bidirectional SAE J2716 SENT channels on one USB-C port. Each channel receives (decodes) a sensor or transmits (emulates a sensor) for ECU bench testing.</p>
+<ul>
+  <li>4 independent SENT channels (SAE J2716), each RX or TX</li>
+  <li>Tick 3–90 µs, 3–8 data nibbles, both CRC modes, selectable CRC seed, legacy CRC</li>
+  <li>Automatic format learning per channel</li>
+  <li>Switchable termination per channel (10 kΩ pull-up + 2.2 nF): Auto / On / Off</li>
+  <li>Listen-only mode for passive monitoring of a live ECU–sensor link</li>
+  <li>TX: push-pull 3-state buffer with series resistor (J2716 edge rate), measured tick accuracy 0.07 %</li>
+  <li>Sensor supply on the terminals: 5 V from USB through a current-limited load switch, or external 5–16 V on J4 (EXT)</li>
+  <li>Sensor supply voltage and current measured and reported</li>
+  <li>USB-C, USB 2.0 FS CDC virtual COM port (SLCAN-style text protocol), no driver needed</li>
+  <li>STM32C071, no crystal; firmware update over USB DFU</li>
+  <li>3.81 mm screw terminals, test point on each SENT line</li>
+  <li>Board size 62 × 40 mm</li>
+</ul>
+
+<div class="row">
+    <div class="col-sm-4"><a href="sentusb/sent4ch_top.jpg" title="Open full size"><img class="img-responsive" loading="lazy" decoding="async" src="sentusb/sent4ch_top.jpg" alt="4-channel SENT USB converter rev 3 - top side with screw terminals and USB-C" width="1200" height="904"></a></div>
+    <div class="col-sm-4"><a href="sentusb/sent4ch_top_front.jpg" title="Open full size"><img class="img-responsive" loading="lazy" decoding="async" src="sentusb/sent4ch_top_front.jpg" alt="4-channel SENT USB converter rev 3 - top side, pinout legend on the silkscreen" width="1200" height="904"></a></div>
+    <div class="col-sm-4"><a href="sentusb/sent4ch_bottom.jpg" title="Open full size"><img class="img-responsive" loading="lazy" decoding="async" src="sentusb/sent4ch_bottom.jpg" alt="4-channel SENT USB converter rev 3 - bottom side with terminal pin labels" width="1200" height="904"></a></div>
+</div>
+
+<h2>Connections</h2>
+<p>Terminal pins, left to right as printed on the board:</p>
+<table class="table table-bordered table-condensed" style="max-width: 750px;">
+  <thead class="active">
+    <tr><th>Terminal</th><th>Pins</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>J1</td><td>GND, SENT2, VS, GND, SENT1, VS</td></tr>
+    <tr><td>J2</td><td>GND, SENT4, VS, GND, SENT3, VS</td></tr>
+    <tr><td>J4</td><td>EXT, EXT, GND, GND</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li><b>VS</b> is the sensor supply, common to all 4 channels: 5 V from USB when J4 is open, or the external voltage from J4 (5–16 V). An external 12 V reaches every VS pin, so do not use it with 5 V-only sensors.</li>
+  <li>Use termination <b>On</b> (or Auto) for a sensor on the bench, <b>Off</b> / listen-only when tapping a live ECU–sensor link.</li>
+</ul>
+
+<h2>SENT channel circuit</h2>
+<p>All 4 channels are identical. Reference designators are those of channel 1.</p>
+<img class="img-responsive" loading="lazy" decoding="async" src="sentusb/sent4ch_channel.svg" style="max-width: 100%; height: auto;" alt="Schematic of one SENT channel of the 4-channel SENT USB converter: switchable 10 k pull-up and 2.2 nF termination, 680 ohm TX series resistor, 510 ohm / 33 k / 56 k receive filter and divider, ESD and clamp" width="920" height="420">
+<table class="table table-bordered table-condensed" style="max-width: 750px; margin-top: 10px;">
+  <thead class="active">
+    <tr><th>Function</th><th>Part (CH1)</th><th>Value</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Pull-up to +5 V, switched (termination)</td><td>R12, driven by U4 SN74LV1T126</td><td>10 kΩ</td></tr>
+    <tr><td>Termination / filter capacitor, switched</td><td>C15, switched to GND by Q1 2N7002</td><td>2.2 nF (behind 510 Ω)</td></tr>
+    <tr><td>Receive filter series resistor</td><td>R13</td><td>510 Ω</td></tr>
+    <tr><td>Input divider to MCU</td><td>R14 / R15</td><td>33 kΩ / 56 kΩ</td></tr>
+    <tr><td>Divider filter capacitor</td><td>C16</td><td>33 pF</td></tr>
+    <tr><td>TX series resistor</td><td>R11, driven by U5 SN74LV1T125 (5 V push-pull, enabled only in TX)</td><td>680 Ω</td></tr>
+    <tr><td>ESD protection on the line</td><td>D2 (PESD2CAN, shared with CH3)</td><td>24 V rated</td></tr>
+    <tr><td>Clamp of the MCU input to 3.3 V</td><td>D23 (BAT54C, shared with CH2)</td><td>Schottky</td></tr>
+  </tbody>
+</table>
+<p>Line load with termination on: 10 kΩ to +5 V and 2.2 nF through 510 Ω to GND. With termination off: about 90 kΩ to GND (R13 + R14 + R15).</p>
+
+<h2>Status LED</h2>
+<ul>
+  <li>Off: no USB, or in bootloader</li>
+  <li>On: ready</li>
+  <li>Short flicker: SENT frames received</li>
+  <li>Fast blink (4 Hz): sensor supply fault</li>
+</ul>
+
+<h2>Software</h2>
+<p>All tools are open source (MIT) and work with both the 4-channel and the 1-channel converter: the board type is detected on connect.
+Channels are numbered 1–4 as printed on the board. Only one program can have the COM port open at a time.</p>
+<p><b>Download:</b> <a href="https://github.com/ucandevices/SENTToUSB/releases/tag/v2.0-4ch" target="_blank" rel="noopener">release v2.0-4ch on GitHub</a> (<code>sent_viewer.exe</code>, <code>sentusb</code> wheel, firmware).</p>
+
+<h3>GUI: sent_viewer</h3>
+<p>Desktop viewer for Windows, Linux and macOS (Python / Tk, or a single <code>sent_viewer.exe</code>).</p>
+<ul>
+  <li>Channels overview: mode, termination state (read back every second), last nibbles, frame and error counters for all 4 channels</li>
+  <li>Per-channel parameters, sensor presets and one-click Learn of tick, nibble count and CRC</li>
+  <li>TX per channel: one frame or periodic, several channels at once</li>
+  <li>Termination Auto / On / Off per channel, Listen only for a live ECU–sensor link</li>
+  <li>Sensor supply bar: VS voltage, current and source</li>
+  <li>Frame table with channel filter, CSV log and record</li>
+</ul>
+<div class="row">
+    <div class="col-sm-6"><a href="sentusb/sent4ch_gui_tx_rx.jpg" title="Open full size"><img class="img-responsive" loading="lazy" decoding="async" src="sentusb/sent4ch_gui_tx_rx.jpg" alt="sent_viewer GUI with the 4-channel board: CH1 and CH3 transmit, CH2 and CH4 receive, termination state per channel" width="1200" height="840"></a>
+        <p class="text-center text-muted">CH1 and CH3 transmit, CH2 and CH4 receive (loopback)</p></div>
+    <div class="col-sm-6"><a href="sentusb/sent4ch_gui_learn.jpg" title="Open full size"><img class="img-responsive" loading="lazy" decoding="async" src="sentusb/sent4ch_gui_learn.jpg" alt="sent_viewer GUI: Learn result on CH2, tick 3.0 us, 6 nibbles, DATA_ONLY CRC" width="1200" height="840"></a>
+        <p class="text-center text-muted">Learn on CH2: tick, nibble count and CRC detected</p></div>
+</div>
+
+<h3>Python library: sentusb</h3>
+<p>Install from PyPI: <code>pip install sentusb</code>. Learn, read, capture with statistics and CSV, transmit in the background (emulate a sensor), termination and supply status, J2716 appendix H decoders (MLX90377 and others) and a board self-test.</p>
+<pre class="listing">
+from sentusb import SentUSB, SentFormat
+
+with SentUSB() as dev:                         # first converter found
+    print(dev.info.board, dev.channel_count)
+    dev.learn(1)                               # find CH1's format and apply it
+    res = dev.capture(2.0, decoder="mlx90377", csv_path="ch1.csv")
+    print(res.summary())                       # fps, errors, value ranges
+    dev.configure(4, SentFormat(3.0, 6, "data_only", 0x03))
+    dev.transmit(4, ["000000", "800000", "FFF000"], period_ms=5, duration_s=10)
+</pre>
+<p>A software emulator (port <code>emu://4ch</code>) lets you try every tool without hardware.</p>
+
+<h3>Command line</h3>
+<pre class="listing">
+sentusb info                                   # board, channels, termination, supply
+sentusb learn 1
+sentusb capture -c 1 2 -s 2 --preset MLX90377
+sentusb monitor -c 1 --decoder mlx90377
+sentusb tx 4 000000 800000 FFF000 --seconds 10
+sentusb selftest                               # SENT1-SENT2 and SENT3-SENT4 wired
+</pre>
+
+<h3>MCP server for AI agents</h3>
+<p>The <code>sentusb-mcp</code> server lets an AI agent (Claude Code, Claude Desktop or any MCP client) drive the converter: connect, learn, capture with decoding, transmit, set termination, read the supply and run the self-test (18 tools).</p>
+<pre class="listing">
+pip install "sentusb[mcp]"
+claude mcp add sentusb -- sentusb-mcp
+</pre>
+<p>Then ask, for example: <i>"connect to the converter, learn CH1, capture 2 s with the mlx90377 decoder and tell me whether the angle is stable and whether any frames were lost"</i>.
+It connects in listen-only mode by default, and it does not transmit on a channel where a sensor is sending unless you confirm.</p>
+
+<h2>Firmware update</h2>
+<p>USB DFU bootloader built in: the firmware is updated over the USB port, no programmer needed. Firmware: <a href="https://github.com/ucandevices/SENTToUSB/releases/tag/v2.0-4ch" target="_blank" rel="noopener">release v2.0-4ch</a>.</p>
+
+<!-- /inlined -->
+
+            <!-- Questions / contact CTA -->
+            <div class="text-center" style="margin: 40px 0;">
+                <h3>Questions about the 4-channel SENT USB Converter?</h3>
+                <p>
+                    <a class="btn btn-default" href="https://github.com/ucandevices/SENTToUSB/issues" rel="noopener"><i class="fa fa-github"></i> Open a GitHub issue</a>
+                    <a class="btn btn-default" href="mailto:devices.ucan@gmail.com"><i class="fa fa-envelope"></i> Email us</a>
+                </p>
+            </div>
+        </div>
+
+
+    </section>
+
+    <!-- jQuery -->
+    <script src="js/jquery.js"></script>
+
+    <!-- Bootstrap Core JavaScript -->
+    <script src="js/bootstrap.min.js"></script>
+
+    <!-- Plugin JavaScript -->
+    <script src="js/jquery.easing.min.js"></script>
+    <script src="js/jquery.fittext.js"></script>
+    <script src="js/wow.min.js"></script>
+
+    <!-- Custom Theme JavaScript -->
+    <script src="js/creative.js"></script>
+    <script src="js/stripe-buy.js"></script>
+
+    <!-- Image popup (depends on jQuery + Bootstrap modal — must load after them) -->
+    <script>
+    $(function() {
+        $('.pop').on('click', function(e) {
+            e.preventDefault();
+            $('.imagepreview').attr('src', $(this).find('img').attr('src'));
+            $('#imagemodal').modal('show');
+        });
+    });
+    </script>
+</body>
+
+</html>
