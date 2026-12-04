@@ -182,7 +182,8 @@
                     <h1 class="section-heading">4-Channel SENT (SAE J2716) USB Converter</h1>
                     <p class="lead">Four independent bidirectional SENT channels on one USB-C port. Decode sensors or emulate them for ECU bench testing.</p>
                     <p>
-                        <a class="btn btn-default btn-lg" href="mailto:devices.ucan@gmail.com">Ask about availability</a>
+                        <a class="btn btn-primary btn-lg" href="https://www.tindie.com/products/lll7/4-channel-sent-j2716-usb-converter/" target="_blank" rel="noopener">Buy on Tindie</a>
+                        <a class="btn btn-default btn-lg" href="https://lectronz.com/products/-4-channel-sent-j2716-usb-converter" target="_blank" rel="noopener">Buy on Lectronz</a>
                         <a class="btn btn-default btn-lg" href="https://github.com/ucandevices/SENTToUSB/tree/four-channel" target="_blank" rel="noopener">Source on GitHub</a>
                         <a class="btn btn-default btn-lg" href="https://github.com/ucandevices/SENTToUSB/releases/tag/v2.0-4ch" target="_blank" rel="noopener">Download (Releases)</a>
                     </p>
@@ -318,6 +319,12 @@ It connects in listen-only mode by default, and it does not transmit on a channe
 
 <h2>Firmware update</h2>
 <p>USB DFU bootloader built in: the firmware is updated over the USB port, no programmer needed. Firmware: <a href="https://github.com/ucandevices/SENTToUSB/releases/tag/v2.0-4ch" target="_blank" rel="noopener">release v2.0-4ch</a>.</p>
+<h3>USB programming requirements</h3>
+<ul>
+  <li><a href="https://www.st.com/en/development-tools/stm32cubeprog.html" target="_blank" rel="noopener">STM32CubeProgrammer</a> installed on the PC (its CLI and DFU driver are used by <code>flash_usb.bat --4ch</code>).</li>
+  <li>The board in DFU mode: a running converter enters it when it receives <code>boot</code> + CR on its COM port (<code>flash_usb.bat --4ch --port COMx</code> does this for you); a blank board starts in DFU by itself.</li>
+  <li>The 4-channel board (STM32C071) has no BOOT0 jumper: its firmware disables the BOOT0 pin. The script checks the chip ID (0x493) and refuses a 1-channel image, because a wrong image could only be recovered over SWD.</li>
+</ul>
 
 <!-- /inlined -->
 
