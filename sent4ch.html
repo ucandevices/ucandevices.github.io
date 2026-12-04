@@ -321,6 +321,7 @@ It connects in listen-only mode by default, and it does not transmit on a channe
 <p>USB DFU bootloader built in: the firmware is updated over the USB port, no programmer needed. Firmware: <a href="https://github.com/ucandevices/SENTToUSB/releases/tag/v2.0-4ch" target="_blank" rel="noopener">release v2.0-4ch</a>.</p>
 <h3>USB programming requirements</h3>
 <p>No programmer is needed: put the board in USB DFU mode, then upload the firmware with any USB DFU tool, for example <a href="https://www.st.com/en/development-tools/stm32cubeprog.html" target="_blank" rel="noopener">STM32CubeProgrammer</a>.</p>
+<p>To enter DFU mode, send <code>boot</code> followed by CR (0x0D) on the converter's COM port; the board restarts as a USB DFU device.</p>
 
 <!-- /inlined -->
 
