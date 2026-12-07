@@ -6,7 +6,7 @@
     fetch('products.json').then(function (r) { return r.json(); }).then(function (products) {
         var here = (location.pathname.split('/').pop() || '').toLowerCase();
         var p = products.find(function (x) { return x.link && x.link.toLowerCase() === here; });
-        var active = p && p.canbuy && p.stripeUrl && p.stripeUrl.indexOf('https://') === 0;
+        var active = p && !p.hidden && p.canbuy && p.inStock !== false && !(typeof p.stock === 'number' && p.stock <= 0) && p.stripeUrl && p.stripeUrl.indexOf('https://') === 0;
         btns.forEach(function (btn) {
             if (!active) {
                 btn.style.display = 'none';
