@@ -109,7 +109,7 @@
           "name": "Which LIN baud rates and LIN version are supported?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "LIN 2.2A is supported (LIN 2.1 and 2.0 nodes work the same way, since 2.2 and 2.2A only clarify 2.1), with selectable 9600 and 19200 baud rates and custom rates such as 10417 baud. Classic and enhanced checksum can be toggled with the r31 / r30 commands. Custom frame timing (offset and response wait time) is available in master mode."
+            "text": "LIN 2.2A is supported (LIN 2.1 and 2.0 nodes work the same way, since 2.2 and 2.2A only clarify 2.1), with selectable 9600 and 19200 baud rates and custom rates such as 10417 baud. Classic and enhanced checksum can be toggled with the r31 / r30 commands; r32 (firmware 3.10) accepts both. Custom frame timing (offset and response wait time) is available in master mode."
           }
         },
         {
@@ -318,7 +318,7 @@
 
 <tr>
 <td>L</td>
-<td>Open device in slave mode, for LIN slave simulation.</td>
+<td>Open device in slave mode, for LIN slave simulation. Without slave rows (no <code>t</code> entries) it listens like the monitor and reports all frames (firmware 3.10), so <code>slcand -l</code> works as a bus sniffer.</td>
 </tr>
 
 <tr>
@@ -360,8 +360,13 @@ l: Data length (0-8)
 </tr>
  
 <tr>
-    <td>r31 / r30</td>
-    <td>Checksum for all frames: <code>r31</code> classic (LIN 1.x), <code>r30</code> enhanced (LIN 2.x, default). Diagnostic frames 0x3C/0x3D always use classic. Replies <code>Z</code>. Kept until power off.</td>
+    <td>r30 / r31 / r32</td>
+    <td>Checksum for all frames: <code>r30</code> enhanced (LIN 2.x, default), <code>r31</code> classic (LIN 1.x), <code>r32</code> automatic: received frames with either type are accepted, sent frames use enhanced (firmware 3.10). Diagnostic frames 0x3C/0x3D always use classic. Replies <code>Z</code>. Kept until power off.</td>
+</tr>
+
+<tr>
+    <td>Z1 / Z0</td>
+    <td>Frame timestamps on / off (firmware 3.10). With <code>Z1</code> every received frame line ends with 4 hex digits: the frame start (break) in ms, <code>0000</code>-<code>EA5F</code>, wrapping every 60 s, e.g. <code>t0123AABBCC1F40</code>. Replies <code>\r</code>. Off by default, kept until power off.</td>
 </tr>
 
 <tr>
@@ -386,7 +391,7 @@ l: Data length (0-8)
 
 000005: C  (send close command) <br>
 000006: v  (ask for firmware version)<br>
-000007: v0309 (get version number from device, here 3.9)<br>
+000007: v030A (get version number from device, here 3.10)<br>
 000008: V   (ask for hardware version)<br>
 000009: V01<br>
 000010: N   <br>
@@ -444,7 +449,7 @@ T00A643001A5
 <img class="img-responsive" loading="lazy" decoding="async" src="usblinconverter/schm.svg" alt="USB LIN Converter schematic" width="1200" height="849" style="max-width: 100%; height: auto;">
 </p>
 <h3>Software</h3>
-<p>Converter software is pure C code, built with free STM32CubeIDE (tested with 1.19). The newest firmware is 3.9; every release lists its changes and how it was tested.
+<p>Converter software is pure C code, built with <code>make</code> (arm-none-eabi-gcc) or the free STM32CubeIDE. The newest firmware is <a href="https://github.com/uCAN-LIN/LinUSBConverter/releases/tag/3.10">3.10</a> (timestamps, automatic checksum, slcand sniffing); every release lists its changes and how it was tested.
     All sources and <a href="https://github.com/uCAN-LIN/LinUSBConverter/releases">releases</a> with compilation instructions are available in our github <a href="https://github.com/uCAN-LIN/LinUSBConverter">here</a>.</p>
 
 <h3>Uploading new software</h3>
@@ -483,8 +488,8 @@ It is read-only by default; sending frames and acting as master or slave needs <
 
 <div class="card card-block">
 	<p><b>UCCBViewer</b> is a GUI program for both uCAN CAN and LIN converters. For USB-LIN converter uCCBViewer functionalities are:
-		frame reception, transmission, master table setup, LIN schedule table and UDS / diagnostics. The viewer is now written in Python, so Java is no longer required.<br>
-    <a href="https://github.com/UsbCANConverter-UCCbasic/uCCBViewer/releases/tag/p2.6"><i class="fa fa-github-square"></i> Newest release of UCCBViewer (p2.6)  </a>
+		frame reception, transmission, master table setup, LIN schedule table and UDS / diagnostics. The viewer is now written in Python, so Java is no longer required. From version 2.8 it uses the converter's 1 ms timestamps (firmware 3.10), so frame times and periods have no USB or PC jitter.<br>
+    <a href="https://github.com/UsbCANConverter-UCCbasic/uCCBViewer/releases/tag/p2.8"><i class="fa fa-github-square"></i> Newest release of UCCBViewer (p2.8)  </a>
 	<a href="#" class="pop"> <img id="imageresource"  src="usblinconverter/UCCBViewer.webp" class="img-responsive" alt="UCCBViewer software showing LIN bus frames" width="947" height="900"> </a>
     </p>
 </div>
