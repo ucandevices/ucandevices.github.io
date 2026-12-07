@@ -8,7 +8,14 @@
         "github": "https://github.com/ucandevices/CFDC_embedded",
         "canbuy": false,
         "cost": 20,
-        "stripeUrl": "https://buy.stripe.com/dRmaEQ8AX9Fx7bdf9Cgw004"
+        "stripeUrl": "https://buy.stripe.com/dRmaEQ8AX9Fx7bdf9Cgw004",
+        "tindieId": 28744,
+        "inStock": true,
+        "tindieState": "Available for Purchase",
+        "tindieUrl": "https://www.tindie.com/products/lll7/canfd-can-usb-converter/",
+        "tindiePrice": 22,
+        "hidden": true,
+        "stripePrice": "price_1Tf4i62esozsYTnaWwzmOZ8L"
     },
     {
         "title": "USB LIN CONVERTER",
@@ -17,9 +24,16 @@
         "img": "img/products/ulc.webp",
         "link": "ulc.html",
         "github": "https://github.com/uCAN-LIN/LinUSBConverter",
-        "canbuy": false,
+        "canbuy": true,
         "cost": 21,
-        "stripeUrl": "https://buy.stripe.com/8x200c3gD3h93Z1aTmgw001"
+        "stripeUrl": "https://buy.stripe.com/8x200c3gD3h93Z1aTmgw001",
+        "tindieId": 13439,
+        "inStock": true,
+        "tindieState": "Available for Purchase",
+        "tindieUrl": "https://www.tindie.com/products/lll7/usb-lin-converter/",
+        "tindiePrice": 27,
+        "stock": 10,
+        "stripePrice": "price_1Tf4fj2esozsYTnaOEePoOE8"
     },
     {
         "title": "SENT USB CONVERTER",
@@ -28,9 +42,16 @@
         "img": "img/products/sent.webp",
         "link": "sentusb.html",
         "github": "https://github.com/ucandevices/SENTToUSB",
-        "canbuy": false,
+        "canbuy": true,
         "cost": 20,
-        "stripeUrl": "https://buy.stripe.com/dRm28kaJ5aJB7bd0eIgw005"
+        "stripeUrl": "https://buy.stripe.com/dRm28kaJ5aJB7bd0eIgw005",
+        "tindieId": 42111,
+        "inStock": true,
+        "tindieState": "Available for Purchase",
+        "tindieUrl": "https://www.tindie.com/products/lll7/sent-j2716-usb-converter/",
+        "tindiePrice": 24,
+        "stock": 10,
+        "stripePrice": "price_1Tf4i72esozsYTnazzwIxfLn"
     },
     {
         "title": "CAN LOG/ETH CONVERTER",
@@ -41,7 +62,13 @@
         "github": "https://github.com/CanEthernetConverter",
         "canbuy": false,
         "cost": 40,
-        "stripeUrl": ""
+        "stripeUrl": "",
+        "tindieId": 10233,
+        "inStock": true,
+        "tindieState": "Available for Purchase",
+        "tindieUrl": "https://www.tindie.com/products/lll7/can-ethernet-converter-can-logger-linux-can/",
+        "tindiePrice": 65,
+        "hidden": true
     },
     {
         "title": "USB CAN CONVERTER mPCIe adapter",
@@ -52,7 +79,8 @@
         "github": "https://github.com/UsbCANConverter-UCCbasic/uCCB-mPICe",
         "canbuy": false,
         "cost": 30,
-        "stripeUrl": "https://buy.stripe.com/4gMfZa04rcRJ3Z15z2gw002"
+        "stripeUrl": "https://buy.stripe.com/4gMfZa04rcRJ3Z15z2gw002",
+        "stripePrice": "price_1Tf4fk2esozsYTnaqZ1jQ2Gs"
     },
     {
         "title": "IO-LINK USB/Ethernet converter",
@@ -63,7 +91,8 @@
         "github": "https://github.com/ucandevices/IO-LINK-Covnerter",
         "canbuy": false,
         "cost": 30,
-        "stripeUrl": "https://buy.stripe.com/bJebIUeZldVN0MPaTmgw003"
+        "stripeUrl": "https://buy.stripe.com/bJebIUeZldVN0MPaTmgw003",
+        "stripePrice": "price_1Tf4fl2esozsYTna91qRSbFE"
     },
     {
         "title": "USB CAN CONVERTER",
@@ -74,6 +103,81 @@
         "github": "https://github.com/UsbCANConverter-UCCbasic",
         "canbuy": false,
         "cost": 18,
-        "stripeUrl": "https://buy.stripe.com/8x228kdVh6tl8fh3qUgw000"
+        "stripeUrl": "https://buy.stripe.com/8x228kdVh6tl8fh3qUgw000",
+        "tindieId": 7931,
+        "inStock": true,
+        "tindieState": "Available for Purchase",
+        "tindieUrl": "https://www.tindie.com/products/lll7/can-usb-converter-uccb/",
+        "tindiePrice": 23,
+        "stripePrice": "price_1Tf4fi2esozsYTnaRGjPQOdQ"
+    },
+    {
+        "title": "USB SERVO CONTROLLER",
+        "desc": "12-channel servo controller over USB-C, Pololu Maestro protocol compatible",
+        "category": "DEVICES",
+        "img": "img/products/servo.webp",
+        "link": "servo.html",
+        "github": "https://github.com/ucandevices/UsbServoController",
+        "canbuy": true,
+        "cost": 18,
+        "stripeUrl": "https://buy.stripe.com/8x2cMYbN93h9eDF7Hagw006",
+        "tindieId": 44065,
+        "inStock": true,
+        "tindieState": "Available for Purchase",
+        "tindieUrl": "https://www.tindie.com/products/lll7/usb-servo-controller-12-channels-usb-c/",
+        "tindiePrice": 18,
+        "stock": 10,
+        "stripePrice": "price_1UaC0B2esozsYTnadl1wBtGR"
+    },
+    {
+        "title": "LinLogger",
+        "desc": "",
+        "category": "DEVICES",
+        "img": "https://img.tindie.com/images/resize/Kkn8CDKWdZnLHeD-bQBINiP_rBk=/p/622x415/smart/i/00285/products/2020-02-06T06:17:13.919Z-IMG_20200206_064225.jpg?1606306133",
+        "link": "https://www.tindie.com/products/lll7/linlogger/",
+        "github": "",
+        "canbuy": false,
+        "cost": 38,
+        "stripeUrl": "",
+        "tindieId": 19283,
+        "inStock": true,
+        "tindieState": "Available for Purchase",
+        "tindieUrl": "https://www.tindie.com/products/lll7/linlogger/",
+        "tindiePrice": 38,
+        "hidden": true
+    },
+    {
+        "title": "USB Relay",
+        "desc": "",
+        "category": "DEVICES",
+        "img": "img/products/usb_relay.webp",
+        "link": "https://www.tindie.com/products/lll7/usb-relay/",
+        "github": "",
+        "canbuy": false,
+        "cost": 6,
+        "stripeUrl": "",
+        "tindieId": 15368,
+        "inStock": true,
+        "tindieState": "Available for Purchase",
+        "tindieUrl": "https://www.tindie.com/products/lll7/usb-relay/",
+        "tindiePrice": 6,
+        "hidden": true
+    },
+    {
+        "title": "USB 12V converter",
+        "desc": "",
+        "category": "DEVICES",
+        "img": "https://img.tindie.com/images/resize/1urhhNpE-tPO20-Q2yneHwJ68Iw=/p/622x415/smart/i/00285/products/2018-11-28T21:12:40.448Z-265244cbf72139da.jpg?1606306133",
+        "link": "https://www.tindie.com/products/lll7/usb-12v-converter/",
+        "github": "",
+        "canbuy": false,
+        "cost": 4,
+        "stripeUrl": "",
+        "tindieId": 15563,
+        "inStock": true,
+        "tindieState": "Available for Purchase",
+        "tindieUrl": "https://www.tindie.com/products/lll7/usb-12v-converter/",
+        "tindiePrice": 4,
+        "hidden": true
     }
 ]
