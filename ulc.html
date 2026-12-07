@@ -506,7 +506,7 @@ It is read-only by default; sending frames and acting as master or slave needs <
 </div>
 
 <script>
-$(function() {
+document.addEventListener('DOMContentLoaded', function() {
 		$('.pop').on('click', function() {
 			$('.imagepreview').attr('src', $(this).find('img').attr('src'));
 			$('#imagemodal').modal('show');

@@ -283,7 +283,7 @@
 			</div>
 
 	<script>
-		$(function() {
+		document.addEventListener('DOMContentLoaded', function() {
 			$('.pop').on('click', function() {
 				$('.imagepreview').attr('src', $(this).find('img').attr('src'));
 				$('#imagemodal').modal('show');
