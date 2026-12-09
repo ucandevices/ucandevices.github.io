@@ -32,7 +32,7 @@ Distributors: Tindie (https://www.tindie.com/stores/lll7/), Lectronz (https://le
 
 ## Where to buy
 
-Each product page lists its own shop links. Worldwide: [Tindie](https://www.tindie.com/stores/lll7/) and [Lectronz](https://lectronz.com/stores/ucandevices). Poland / EU: [Elty](https://elty.pl/) and [Kamami](https://kamami.pl/).
+See [https://ucandevices.github.io/buy.html](https://ucandevices.github.io/buy.html). Worldwide shipping via Tindie and Lectronz; Polish / EU shipping via Elty and Kamami.
 
 ## Optional
 
