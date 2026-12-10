@@ -11,7 +11,6 @@ HTML pages.
 
 Canonical URL: https://ucandevices.github.io/ulc.html
 GitHub: https://github.com/uCAN-LIN/LinUSBConverter
-Price: about USD 27 on Tindie, EUR 25 on Lectronz.
 
 ### What it is
 
@@ -120,7 +119,6 @@ r1ff0    start sending frames from schedule
 
 Canonical URL: https://ucandevices.github.io/sentusb.html
 GitHub: https://github.com/ucandevices/SENTToUSB
-Price: about USD 23 on Tindie, EUR 22 on Lectronz.
 
 ### 4-channel variant (rev 3)
 
@@ -287,7 +285,7 @@ responds with 0x07 (BEL).
   position, throttle, MAP) to deliver digital data on a single wire.
 - Why use this converter? Commercial SENT analyzers from automotive tool
   vendors typically cost hundreds to thousands of euros; this is an open
-  source USB dongle for around USD 23.
+  source USB dongle.
 - Does it support sensor TX simulation? Yes - via the 0x600 / 0x02 control
   command and 0x520 TX data frames; useful for ECU bench tests.
 - Can it auto-detect an unknown sensor? Yes - the 0x600 / 0x04 learn
@@ -302,7 +300,6 @@ responds with 0x07 (BEL).
 
 Canonical URL: https://ucandevices.github.io/uccb.html
 GitHub: https://github.com/UsbCANConverter-UCCbasic
-Price: about USD 23 on Tindie.
 
 A classic CAN to USB dongle. SLCAN compatible, works with Linux SocketCAN
 (via slcand), python-can and most CAN tools. Plug-and-play virtual COM
@@ -312,7 +309,6 @@ port on Windows, Linux and macOS.
 
 Canonical URL: https://ucandevices.github.io/cfuc.html
 GitHub: https://github.com/ucandevices/CFDC_embedded
-Price: about USD 22 on Tindie.
 
 ISO CAN FD and classic CAN to USB. SLCAN-style text protocol, plug-and-play
 virtual COM port.
@@ -321,7 +317,6 @@ virtual COM port.
 
 Canonical URL: https://ucandevices.github.io/cec.html
 GitHub: https://github.com/CanEthernetConverter
-Price: about USD 65 on Tindie.
 
 Linux microcomputer with CAN and Ethernet. Remote CAN-to-IP bridge and
 standalone CAN data logger. SocketCAN compatible.
@@ -330,7 +325,6 @@ standalone CAN data logger. SocketCAN compatible.
 
 Canonical URL: https://ucandevices.github.io/mpcie_uccb.html
 GitHub: https://github.com/UsbCANConverter-UCCbasic/uCCB-mPICe
-Price: about USD 30 on Tindie.
 
 UCCB CAN-to-USB interface on a mini PCI Express form factor (connects over
 USB 2.0 via the mPCIe socket). Useful for industrial PCs and embedded x86
@@ -340,7 +334,6 @@ platforms.
 
 Canonical URL: https://ucandevices.github.io/iolink.html
 GitHub: https://github.com/ucandevices/IO-LINK-Covnerter
-Price: about USD 30 on Tindie.
 
 IO-Link master interface over USB or Ethernet. Communicate with IO-Link
 (IEC 61131-9) sensors from a PC for lab work, prototyping and integration
