@@ -367,7 +367,9 @@ firmware update), plus a Python library, CLI and MCP server.
 
 - Tindie (worldwide):  https://www.tindie.com/stores/lll7/
 - Lectronz (EU):       https://lectronz.com/stores/ucandevices
-- Elty (Poland/EU):    https://elty.pl/
-- Kamami (Poland/EU):  https://kamami.pl/
+- Elty (Poland/EU):    LIN https://elty.pl/pl/p/Konwerter-magistrali-LIN-na-USB-LUC-TJA1028-/3705
+                       SENT https://elty.pl/pl/p/Konwerter-SENT-SAE-J2716-na-USB-USB-C-analizator-czujnikow-uCanDevices/4234
+- Kamami (Poland/EU):  LIN https://kamami.pl/konwertery-can/580287-luc-konwerter-usb-magistrala-lin-5906623421145.html
+                       SENT https://kamami.pl/konwertery-can/1206758-konwerter-sent-sae-j2716-do-usb-5902186340084.html
 
 Contact: devices.ucan@gmail.com
