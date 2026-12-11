@@ -27,20 +27,23 @@
 
     <title>SENT (SAE J2716) USB Converter - Automotive Sensors</title>
 
-    <!-- Product structured data -->
+    <!-- Page structured data -->
     <script type="application/ld+json">
     {
-      "@context": "https://schema.org/",
-      "@type": "Product",
+      "@context": "https://schema.org",
+      "@type": "WebPage",
       "name": "SENT USB Converter (SAE J2716)",
-      "image": "https://ucandevices.github.io/img/products/sent.webp",
+      "url": "https://ucandevices.github.io/sentusb.html",
       "description": "USB SENT (SAE J2716 / ISO 21097) converter that decodes automotive sensor signals and streams them to a PC over a USB virtual COM port using the SLCAN text protocol. Supports 4, 6 and 8 nibble frames, both DATA_ONLY and STATUS_AND_DATA CRC modes, auto-learn of tick period and CRC seed, and a TX mode for signal injection. Open source firmware on STM32F042K6.",
-      "sku": "SENTUSB",
-      "mpn": "SENTUSB",
-      "brand": {"@type": "Brand", "name": "uCanDevices"},
-      "manufacturer": {"@type": "Organization", "name": "uCanDevices"},
-      "category": "Automotive sensor interface",
-      "url": "https://ucandevices.github.io/sentusb.html"
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://ucandevices.github.io/img/products/sent.webp"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "uCanDevices",
+        "url": "https://ucandevices.github.io/"
+      }
     }
     </script>
 
