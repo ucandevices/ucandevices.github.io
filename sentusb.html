@@ -110,7 +110,7 @@
           "name": "Is the firmware open source?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Firmware runs on an STM32F042K6 (48 MHz HSI48) and is open source at https://github.com/ucandevices/SENTToUSB. A USB DFU bootloader is available for firmware updates. SENT Viewer 2.0 is a free GUI client, and the sentusb Python library and CLI (pip install sentusb) are MIT licensed."
+            "text": "Yes. The hardware is certified open source hardware by OSHWA (UID PL000033, https://certification.oshwa.org/pl000033.html). Firmware runs on an STM32F042K6 (48 MHz HSI48) and is open source at https://github.com/ucandevices/SENTToUSB. A USB DFU bootloader is available for firmware updates. SENT Viewer 2.0 is a free GUI client, and the sentusb Python library and CLI (pip install sentusb) are MIT licensed."
           }
         }
       ]
@@ -267,6 +267,7 @@
                         <a class="btn btn-default btn-lg" href="https://elty.pl/pl/p/Konwerter-SENT-SAE-J2716-na-USB-USB-C-analizator-czujnikow-uCanDevices/4234" target="_blank" rel="noopener">Buy on Elty</a>
                         <a class="btn btn-default btn-lg" href="https://github.com/ucandevices/SENTToUSB" target="_blank" rel="noopener">Source on GitHub</a>
                     </p>
+                    <p><i class="fa fa-certificate"></i> <a href="https://certification.oshwa.org/pl000033.html" target="_blank" rel="noopener">Certified open source hardware</a> by the Open Source Hardware Association &ndash; OSHWA UID <b>PL000033</b></p>
                     <p>Need more channels? See the <a href="sent4ch.html">4-channel SENT USB Converter</a>.</p>
                     <hr class="primary">
                 </div>
@@ -296,6 +297,7 @@ No custom driver is needed — it enumerates as a Virtual COM Port on Windows 10
   <li>No driver required on Linux, macOS, Windows 10+</li>
   <li>Device size is 17x28 mm (without USB connector)</li>
   <li>Open source firmware (STM32F042K6, 48 MHz HSI48)</li>
+  <li>OSHWA certified open source hardware, UID <a href="https://certification.oshwa.org/pl000033.html">PL000033</a></li>
   <li>USB DFU compatible bootloader for firmware updates</li>
 </ul>
 
@@ -487,7 +489,7 @@ No custom driver is needed — it enumerates as a Virtual COM Port on Windows 10
   <dd>Confirmed: MLX90377 angle sensor, VW/Audi 04L 906 051 L DPF sensor, GM 12643955 MAP sensor. For other sensors, use Learn mode.</dd>
 
   <dt><b>Is the firmware open source?</b></dt>
-  <dd>Yes &mdash; STM32F042K6 firmware on <a href="https://github.com/ucandevices/SENTToUSB">github.com/ucandevices/SENTToUSB</a>. A USB DFU bootloader is included. <a href="https://github.com/ucandevices/SENTToUSB/releases/tag/v1.1">SENT Viewer 2.0</a> is a free GUI, and <a href="https://pypi.org/project/sentusb/">sentusb</a> (<code>pip install sentusb</code>) is a free Python library and CLI.</dd>
+  <dd>Yes &mdash; the hardware is <a href="https://certification.oshwa.org/pl000033.html">OSHWA certified open source hardware (UID PL000033)</a>, and the STM32F042K6 firmware is on <a href="https://github.com/ucandevices/SENTToUSB">github.com/ucandevices/SENTToUSB</a>. A USB DFU bootloader is included. <a href="https://github.com/ucandevices/SENTToUSB/releases/tag/v1.1">SENT Viewer 2.0</a> is a free GUI, and <a href="https://pypi.org/project/sentusb/">sentusb</a> (<code>pip install sentusb</code>) is a free Python library and CLI.</dd>
 </dl>
 <!-- /inlined -->
 
@@ -496,6 +498,7 @@ No custom driver is needed — it enumerates as a Virtual COM Port on Windows 10
 <p>The device uses an <b>STM32F042K6</b> microcontroller running at 48 MHz from the internal HSI48 oscillator — no external crystal required.
 PCB is designed in KiCad. Board size is 17×28 mm.
 All hardware source files are available in the <a href="https://github.com/ucandevices/SENTToUSB">SENTToUSB GitHub repository</a>.
+Certified open source hardware by OSHWA, UID <a href="https://certification.oshwa.org/pl000033.html">PL000033</a>.
 </p>
 <img class="img-responsive" loading="lazy" decoding="async" src="sentusb/sent_pcb.svg" style="max-width: 100%; height: auto;" alt="SENT USB Converter PCB layout drawing" width="1200" height="849">
 
