@@ -333,7 +333,7 @@ platforms.
 ## IO-Link USB / Ethernet Converter
 
 Canonical URL: https://ucandevices.github.io/iolink.html
-GitHub: https://github.com/ucandevices/IO-LINK-Covnerter
+GitHub: https://github.com/ucandevices/IO-LINK-Converter
 
 IO-Link master interface over USB or Ethernet. Communicate with IO-Link
 (IEC 61131-9) sensors from a PC for lab work, prototyping and integration
