@@ -239,9 +239,8 @@
   <li>Bus state reporting (error active / warning / passive / bus-off) with TX and RX error counters, automatic bus-off recovery</li>
   <li>Every sent frame is confirmed back to the PC once it is on the bus (TX echo)</li>
   <li>Switchable 120 Ω termination, 3-pin screw terminal: CANH, CANL, isolated GND</li>
-  <li>Firmware update over USB, no jumper and no opening the case</li>
+  <li>Firmware update over USB, no jumper or programmer needed</li>
   <li>Works with SocketCAN and can-utils, python-can, CANgaroo, candle-api, the CFUC Viewer CAN GUI and an MCP server for AI agents (see Tools)</li>
-  <li>Case size 51 x 23.4 mm</li>
 </ul>
 
 <p class="text-muted">The CFUC-ISO replaces the earlier non-isolated CANFD / CAN USB Converter (CFUC). Firmware and documentation of the earlier CFUC remain on <a href="https://github.com/ucandevices/CFDC_embedded" rel="noopener">GitHub (CFDC_embedded)</a>.</p>
@@ -264,13 +263,13 @@
 <p class="text-muted">Part of the schematic: CAN FD isolator (left of the barrier) and field side (right).</p>
 
 <h3>Connector and LEDs</h3>
-<p>The labels below are engraved on the case; both LEDs are visible through holes in the case.</p>
+<p>Terminal labels H / L / G are printed on the PCB.</p>
 <table class="table-bordered">
 <tr><td><b>Pin / LED</b></td><td><b>Function</b></td></tr>
 <tr><td>Terminal H</td><td>CANH</td></tr>
 <tr><td>Terminal L</td><td>CANL</td></tr>
 <tr><td>Terminal G</td><td>isolated CAN ground (not connected to USB ground)</td></tr>
-<tr><td>Switch 120Ω</td><td>120 Ω termination on or off (slide switch on the side of the case); turn it on when the adapter is at one end of the bus</td></tr>
+<tr><td>Switch 120Ω</td><td>120 Ω termination on or off (slide switch TERM next to the terminal); turn it on when the adapter is at one end of the bus</td></tr>
 <tr><td>STAT LED (red)</td><td>status; fast blinking: USB supply too low, CAN side switched off; 5 Hz blinking: firmware update mode</td></tr>
 <tr><td>CAN LED (white)</td><td>CAN bus activity</td></tr>
 </table>
@@ -309,7 +308,7 @@ print(bus.recv(1.0))
     All sources, <a href="https://github.com/ucandevices/CFUC-ISO/releases">releases</a> and build instructions are on <a href="https://github.com/ucandevices/CFUC-ISO">GitHub</a>.</p>
 
 <h3>Uploading new software</h3>
-<p>No jumper and no opening the case: download <code>cfuc-iso-gsusb-&lt;version&gt;.bin</code> from the <a href="https://github.com/ucandevices/CFUC-ISO/releases/latest">latest release</a> and run</p>
+<p>No jumper or programmer needed: download <code>cfuc-iso-gsusb-&lt;version&gt;.bin</code> from the <a href="https://github.com/ucandevices/CFUC-ISO/releases/latest">latest release</a> and run</p>
 <pre class="listing">
 pip install pyserial pyusb libusb-package
 python tools/cfuc_flash.py cfuc-iso-gsusb-0x0006.bin
