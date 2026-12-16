@@ -6,8 +6,8 @@
         "img": "img/products/cfuc_iso.webp",
         "link": "cfuc_iso.html",
         "github": "https://github.com/ucandevices/CFUC-ISO",
-        "tindieId": 28744,
-        "tindieUrl": "https://www.tindie.com/products/lll7/isolated-usb-can-fd-adapter-cfuc-iso/"
+        "tindieId": 7931,
+        "tindieUrl": "https://www.tindie.com/products/lll7/isolated-usb-can-fd-adapter-cfuc-iso-2/"
     },
     {
         "title": "USB LIN CONVERTER",
@@ -64,7 +64,7 @@
         "link": "uccb.html",
         "github": "https://github.com/UsbCANConverter-UCCbasic",
         "tindieId": 7931,
-        "tindieUrl": "https://www.tindie.com/products/lll7/can-usb-converter-uccb/"
+        "tindieUrl": "https://www.tindie.com/products/lll7/isolated-usb-can-fd-adapter-cfuc-iso-2/"
     },
     {
         "title": "USB SERVO CONTROLLER",
