@@ -313,6 +313,7 @@ print(bus.recv(1.0))
 pip install pyserial pyusb libusb-package
 python tools/cfuc_flash.py cfuc-iso-gsusb-0x0006.bin
 </pre>
+<p>Every adapter leaves the factory with a USB bootloader at the start of its flash memory. The <code>cfuc-iso-gsusb</code> file holds only the gs_usb application, which sits after the bootloader, so updating never touches the bootloader and needs nothing but the USB cable. The <code>.hex</code> file in the release is the same firmware in Intel HEX format, for other flashing tools.</p>
 <p>The tool switches the running adapter into its bootloader over USB, writes and checks the new firmware and starts it. If the update is interrupted, the adapter stays in the bootloader (red LED blinking); just run the tool again. With several adapters connected, choose one with <code>--serial</code>.</p>
                 </div>
                 <div id="tc_td" class="">
