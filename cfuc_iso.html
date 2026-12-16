@@ -257,10 +257,10 @@
   </div>
 </div>
 
-<h3>Isolation (schematic detail)</h3>
+<h3>Schematic and isolation</h3>
 <p>The CA-IS2062A combines the CAN FD transceiver, the digital isolation and an isolated DC-DC converter in one package: its VISOOUT output powers the field side (VISOIN), so the CAN side needs no external supply. USB ground (GND) and the bus ground (GND_ISO) are separated by the isolation barrier, bridged only by two 1 nF / 3 kV capacitors in series (C21, C22) for EMC. On the field side a PESD2CAN diode protects CAN H / CAN L, and SW1 switches the 120 &Omega; terminator.</p>
-<img class="img-responsive" loading="lazy" src="cfuc_iso/schematic_isolation.webp" alt="CFUC-ISO schematic detail: CA-IS2062A isolated CAN FD transceiver, isolation barrier between GND and GND_ISO, PESD2CAN protection and switchable 120 ohm termination" width="1242" height="979" style="max-width: 760px; width: 100%; height: auto;">
-<p class="text-muted">Part of the schematic: CAN FD isolator (left of the barrier) and field side (right).</p>
+<a href="cfuc_iso/schematic_full.webp" target="_blank" rel="noopener"><img class="img-responsive" loading="lazy" src="cfuc_iso/schematic_full.webp" alt="CFUC-ISO full schematic: USB-C input, CH32L103 MCU, CA-IS2062A isolated CAN FD transceiver; the isolation section between GND and GND_ISO is marked in red" width="3307" height="2339" style="width: 100%; height: auto;"></a>
+<p class="text-muted">Full schematic (click to open full size). Red: the isolation section, with the USB side (GND) on the left of the barrier and the CAN side (GND_ISO) on the right.</p>
 
 <h3>Connector and LEDs</h3>
 <p>Terminal labels H / L / G are printed on the PCB.</p>
