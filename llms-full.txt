@@ -10,7 +10,7 @@ HTML pages.
 ## USB LIN Converter (uLC)
 
 Canonical URL: https://ucandevices.github.io/ulc.html
-GitHub: https://github.com/ucandevices/LinUSBConverter
+GitHub: https://github.com/uCAN-LIN/LinUSBConverter
 
 ### What it is
 
@@ -306,13 +306,20 @@ A classic CAN to USB dongle. SLCAN compatible, works with Linux SocketCAN
 (via slcand), python-can and most CAN tools. Plug-and-play virtual COM
 port on Windows, Linux and macOS.
 
-## USB CAN FD Converter (CFUC)
+## Isolated USB CAN FD Adapter (CFUC-ISO)
 
-Canonical URL: https://ucandevices.github.io/cfuc.html
-GitHub: https://github.com/ucandevices/CFDC_embedded
+Canonical URL: https://ucandevices.github.io/cfuc_iso.html
+GitHub: https://github.com/ucandevices/CFUC-ISO
 
-ISO CAN FD and classic CAN to USB. SLCAN-style text protocol, plug-and-play
-virtual COM port.
+Galvanically isolated (2.5 kVrms) CAN FD and classic CAN to USB-C adapter
+(WCH CH32L103, CA-IS2062A isolated transceiver). CAN FD up to 1 Mbit/s
+nominal / 4 Mbit/s data, classic CAN 10k-1M. gs_usb / candleLight compatible: Linux
+in-kernel gs_usb driver (SocketCAN can0, can-utils, python-can socketcan);
+Windows 10/11 binds WinUSB by itself, no driver install. Listen-only, one-shot,
+loopback, hardware timestamps, bus state with error counters, switchable 120 ohm
+termination, firmware update over USB. Tools: CFUC Viewer CAN (Windows exe GUI:
+trace, monitor, transmit list, UDS over ISO-TP), ucan-can-mcp (MCP server for AI
+agents: monitor, bit-rate detection, DBC decode, UDS), two-board test suites.
 
 ## CAN Ethernet Converter / CAN Logger
 

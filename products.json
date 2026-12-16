@@ -1,14 +1,13 @@
 [
     {
-        "title": "CAN / CANFD USB Converter",
-        "desc": "Convert CAN and CAN FD signals to USB",
+        "title": "ISOLATED USB CAN FD ADAPTER",
+        "desc": "Isolated CAN FD to USB-C, gs_usb: SocketCAN on Linux, no driver on Windows",
         "category": "DEVICES",
-        "img": "img/products/cfuc.webp",
-        "link": "cfuc.html",
-        "github": "https://github.com/ucandevices/CFDC_embedded",
+        "img": "img/products/cfuc_iso.webp",
+        "link": "cfuc_iso.html",
+        "github": "https://github.com/ucandevices/CFUC-ISO",
         "tindieId": 28744,
-        "tindieUrl": "https://www.tindie.com/products/lll7/canfd-can-usb-converter/",
-        "hidden": true
+        "tindieUrl": "https://www.tindie.com/products/lll7/isolated-usb-can-fd-adapter-cfuc-iso/"
     },
     {
         "title": "USB LIN CONVERTER",
@@ -16,7 +15,7 @@
         "category": "DEVICES",
         "img": "img/products/ulc.webp",
         "link": "ulc.html",
-        "github": "https://github.com/ucandevices/LinUSBConverter",
+        "github": "https://github.com/uCAN-LIN/LinUSBConverter",
         "tindieId": 13439,
         "tindieUrl": "https://www.tindie.com/products/lll7/usb-lin-converter/"
     },

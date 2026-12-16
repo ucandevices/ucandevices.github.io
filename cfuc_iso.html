@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Isolated USB CAN FD adapter (CFUC-ISO): CAN FD up to 1M/4M, classic CAN, 2.5 kVrms isolation. gs_usb: SocketCAN on Linux, no driver on Windows. Open source.">
+    <meta name="keywords" content="isolated CAN FD USB adapter, USB-C CAN FD, gs_usb, candleLight, SocketCAN CAN FD, CAN FD interface Linux, CAN FD Windows no driver, isolated CAN adapter, CAN FD sniffer, python-can CAN FD">
+    <meta name="author" content="uCanDevices">
+    <link rel="canonical" href="https://ucandevices.github.io/cfuc_iso.html">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="product">
+    <meta property="og:title" content="Isolated USB CAN FD Adapter (CFUC-ISO) - gs_usb, SocketCAN">
+    <meta property="og:description" content="Open source isolated USB CAN FD adapter. CAN FD up to 1M/4M, galvanic isolation, SocketCAN on Linux, no driver on Windows.">
+    <meta property="og:url" content="https://ucandevices.github.io/cfuc_iso.html">
+    <meta property="og:image" content="https://ucandevices.github.io/img/products/cfuc_iso.webp">
+    <meta property="og:site_name" content="uCanDevices">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Isolated USB CAN FD Adapter (CFUC-ISO)">
+    <meta name="twitter:description" content="Open source isolated USB CAN FD adapter: gs_usb / candleLight, SocketCAN on Linux, no driver on Windows.">
+    <meta name="twitter:image" content="https://ucandevices.github.io/img/products/cfuc_iso.webp">
+
+    <title>Isolated USB CAN FD Adapter (CFUC-ISO) - gs_usb, SocketCAN</title>
+
+    <!-- Page structured data -->
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Isolated USB CAN FD Adapter (CFUC-ISO)",
+  "url": "https://ucandevices.github.io/cfuc_iso.html",
+  "description": "Isolated USB CAN FD adapter (CFUC-ISO): CAN FD up to 1M/4M and classic CAN, galvanic isolation, gs_usb / candleLight compatible - SocketCAN on Linux, no driver on Windows. Open source firmware, GUI and MCP server.",
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://ucandevices.github.io/img/products/cfuc_iso.webp"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "uCanDevices",
+    "url": "https://ucandevices.github.io/"
+  }
+}
+    </script>
+
+    <!-- BreadcrumbList structured data -->
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://ucandevices.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Isolated USB CAN FD Adapter",
+      "item": "https://ucandevices.github.io/cfuc_iso.html"
+    }
+  ]
+}
+    </script>
+
+    <!-- FAQ structured data -->
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does the CFUC-ISO work with Linux SocketCAN?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It is gs_usb / candleLight compatible, so the in-kernel gs_usb driver makes it a SocketCAN interface (can0) with CAN FD. can-utils, python-can socketcan and Wireshark work without extra software."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to install a driver on Windows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The firmware has Microsoft OS 2.0 descriptors, so Windows 10/11 binds its built-in WinUSB driver automatically. CFUC Viewer CAN, CANgaroo, candle-api and python-can gs_usb open the adapter directly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which CAN FD bit rates are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Classic CAN from 10 kbit/s to 1 Mbit/s and CAN FD up to 1 Mbit/s nominal with up to 4 Mbit/s data rate, with or without bit-rate switching. The CAN controller runs at 48 MHz, so 1, 2 and 4 Mbit/s data rates are exact."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the CAN side isolated from the PC?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A CA-IS2062A isolated CAN FD transceiver with built-in isolated supply (2.5 kVrms isolation) separates the CAN side, including its ground, from USB. The isolated side is powered from USB, so no external supply is needed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the firmware open source and can it be updated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Firmware, tools, the CFUC Viewer CAN GUI and the ucan-can-mcp server are open source at https://github.com/ucandevices/CFUC-ISO. Firmware updates run over USB with tools/cfuc_flash.py, without a jumper or opening the case."
+      }
+    }
+  ]
+}
+    </script>
+    <!-- Bootstrap Core CSS -->
+    <link rel="stylesheet" href="css/bootstrap.min.css" type="text/css">
+
+    <!-- Custom Fonts -->
+    <link rel="stylesheet" href="font-awesome/css/font-awesome.min.css" type="text/css">
+
+    <!-- Plugin CSS -->
+    <link rel="stylesheet" href="css/animate.min.css" type="text/css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/creative.css" type="text/css">
+    <link rel="stylesheet" href="css/simple-sidebar.css" type="text/css">
+
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+<!-- Google tag (gtag.js) - GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZBYPZF7RV0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZBYPZF7RV0', { 'anonymize_ip': true });
+</script>
+<script src="js/shop-tracking.js" defer></script>
+</head>
+
+<body id="page-top">
+	<nav id="mainNav" class="navbar navbar-default navbar-fixed-top">
+    <div class="container-fluid">
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand page-scroll" href="index.html" title="uCanDevices - USB CAN, LIN and SENT converters">uCanDevices</a>
+        </div>
+        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+            <ul class="nav navbar-nav navbar-right">
+                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">Products <span class="caret"></span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="uccb.html">USB CAN Converter</a></li>
+                        <li><a href="cfuc_iso.html">Isolated USB CAN FD Adapter</a></li>
+                        <li><a href="ulc.html">USB LIN Converter</a></li>
+                        <li><a href="sentusb.html">SENT USB Converter</a></li>
+                        <li><a href="sent4ch.html">SENT USB Converter 4CH</a></li>
+                        <li><a href="cec.html">CAN Log/Eth Converter</a></li>
+                        <li><a href="mpcie_uccb.html">USB CAN Converter mPCIe</a></li>
+                        <li><a href="iolink.html">IO-Link USB/Ethernet Converter</a></li>
+                        <li><a href="servo.html">USB Servo Controller</a></li>
+                    </ul>
+                </li>
+                <li><a class="page-scroll" href="buy.html">Buy</a></li>
+                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">GitHub <span class="caret"></span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="https://github.com/UsbCANConverter-UCCbasic" rel="noopener">USB CAN Converter</a></li>
+                        <li><a href="https://github.com/ucandevices/CFUC-ISO" rel="noopener">Isolated USB CAN FD Adapter</a></li>
+                        <li><a href="https://github.com/uCAN-LIN/LinUSBConverter" rel="noopener">USB LIN Converter</a></li>
+                        <li><a href="https://github.com/ucandevices/SENTToUSB" rel="noopener">SENT USB Converter</a></li>
+                        <li><a href="https://github.com/CanEthernetConverter" rel="noopener">CAN Log/Eth Converter</a></li>
+                        <li><a href="https://github.com/UsbCANConverter-UCCbasic/uCCB-mPICe" rel="noopener">USB CAN Converter mPCIe</a></li>
+                        <li><a href="https://github.com/ucandevices/IO-LINK-Converter" rel="noopener">IO-Link USB/Ethernet Converter</a></li>
+                        <li><a href="https://github.com/ucandevices/UsbServoController" rel="noopener">USB Servo Controller</a></li>
+                    </ul>
+                </li>
+                <li><a href="https://www.youtube.com/@ucandevices9847" rel="noopener">YouTube</a></li>
+                <li><a class="page-scroll" href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+    <section id="services">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <h1 class="section-heading">Isolated USB CAN FD Adapter <span style="white-space: nowrap;">(CFUC-ISO)</span></h1>
+                    <p class="lead">Galvanically isolated CAN FD and classic CAN to USB-C adapter. gs_usb / candleLight compatible: SocketCAN on Linux, no driver on Windows. Open source firmware and tools.</p>
+                    <p>
+                        <a class="btn btn-primary btn-lg" href="https://www.tindie.com/products/lll7/isolated-usb-can-fd-adapter-cfuc-iso/" rel="noopener">Buy on Tindie</a>
+                        <a class="btn btn-default btn-lg" href="https://lectronz.com/products/isolated-usb-can-fd-adapter-cfuc-iso" rel="noopener">Buy on Lectronz</a>
+                        <a class="btn btn-default btn-lg" href="https://github.com/ucandevices/CFUC-ISO/releases/latest" rel="noopener">Downloads</a>
+                        <a class="btn btn-default btn-lg" href="https://github.com/ucandevices/CFUC-ISO" rel="noopener">Source on GitHub</a>
+                    </p>
+                    <hr class="primary">
+                </div>
+            </div>
+        </div>
+
+
+<!--        page contents tabs-->
+        <div class="container-fluid">
+            <ul class="nav nav-tabs">
+                <li><a  href="#tc_desc">About</a></li>
+                <li><a  href="#tc_device">Sources</a></li>
+                <li><a  href="#tc_td">Tools</a></li>
+            </ul>
+            <div class="tab-content">
+                <div id="tc_desc" class="">
+
+<h3>Description</h3>
+<p>The CFUC-ISO connects a PC to a CAN or CAN FD bus over USB-C. The CAN side is galvanically isolated from the USB side, so ground loops and bus transients do not reach the PC. Features:</p>
+<ul>
+  <li>CAN FD (ISO 11898-1:2015) up to 1 Mbit/s nominal and 4 Mbit/s data rate, with or without bit-rate switching (BRS)</li>
+  <li>Classic CAN from 10 kbit/s to 1 Mbit/s; standard, extended and remote frames</li>
+  <li><b>Galvanic isolation, 2.5 kVrms</b>, of the CAN side (CA-IS2062A isolated CAN FD transceiver with built-in isolated supply), powered from USB: no external supply needed</li>
+  <li><b>gs_usb / candleLight compatible</b>: Linux uses its in-kernel <code>gs_usb</code> driver, so the adapter is a normal SocketCAN interface (<code>can0</code>)</li>
+  <li><b>No driver installation on Windows 10/11</b>: the adapter tells Windows to use its built-in WinUSB driver</li>
+  <li>Normal, listen-only (silent), loopback and one-shot modes; hardware timestamps in microseconds</li>
+  <li>Bus state reporting (error active / warning / passive / bus-off) with TX and RX error counters, automatic bus-off recovery</li>
+  <li>Every sent frame is confirmed back to the PC once it is on the bus (TX echo)</li>
+  <li>Switchable 120 Ω termination, 3-pin screw terminal: CANH, CANL, isolated GND</li>
+  <li>Firmware update over USB, no jumper and no opening the case</li>
+  <li>Works with SocketCAN and can-utils, python-can, CANgaroo, candle-api, the CFUC Viewer CAN GUI and an MCP server for AI agents (see Tools)</li>
+  <li>Case size 51 x 23.4 mm</li>
+</ul>
+
+<p class="text-muted">The CFUC-ISO replaces the earlier non-isolated CANFD / CAN USB Converter (CFUC). Firmware and documentation of the earlier CFUC remain on <a href="https://github.com/ucandevices/CFDC_embedded" rel="noopener">GitHub (CFDC_embedded)</a>.</p>
+
+<h3>Photos</h3>
+<div class="row">
+  <div class="col-md-6">
+    <img class="img-responsive" src="cfuc_iso/top.webp" alt="Isolated USB CAN FD adapter CFUC-ISO - top side of the PCB with USB-C connector, microcontroller, isolated CAN FD transceiver and screw terminal" width="1200" height="544">
+    <p class="text-center text-muted">Top: USB-C, CH32L103 microcontroller, CA-IS2062A isolated transceiver, termination switch, CAN terminal</p>
+  </div>
+  <div class="col-md-6">
+    <img class="img-responsive" loading="lazy" src="cfuc_iso/bottom.webp" alt="Isolated USB CAN FD adapter CFUC-ISO - bottom side of the PCB, isolated 2.5 kVrms" width="1200" height="549">
+    <p class="text-center text-muted">Bottom: isolation barrier (2.5 kVrms), terminal labels H / L / G</p>
+  </div>
+</div>
+
+<h3>Connector and LEDs</h3>
+<p>The labels below are engraved on the case; both LEDs are visible through holes in the case.</p>
+<table class="table-bordered">
+<tr><td><b>Pin / LED</b></td><td><b>Function</b></td></tr>
+<tr><td>Terminal H</td><td>CANH</td></tr>
+<tr><td>Terminal L</td><td>CANL</td></tr>
+<tr><td>Terminal G</td><td>isolated CAN ground (not connected to USB ground)</td></tr>
+<tr><td>Switch 120Ω</td><td>120 Ω termination on or off (slide switch on the side of the case); turn it on when the adapter is at one end of the bus</td></tr>
+<tr><td>STAT LED (red)</td><td>status; fast blinking: USB supply too low, CAN side switched off; 5 Hz blinking: firmware update mode</td></tr>
+<tr><td>CAN LED (white)</td><td>CAN bus activity</td></tr>
+</table>
+
+<h3>Drivers</h3>
+<p><b>Linux</b>: the <code>gs_usb</code> driver is part of the kernel. Plug in the adapter and set it up with <code>ip link</code>.<br>
+<b>Windows 10/11</b>: nothing to install. The firmware carries Microsoft OS 2.0 descriptors, so Windows binds its own WinUSB driver on first plug-in. Tools that use libusb or WinUSB (CFUC Viewer CAN, CANgaroo, candle-api, python-can <code>gs_usb</code>) open the adapter directly.<br>
+<b>macOS</b>: works through libusb (candle-api, python-can <code>gs_usb</code>).</p>
+
+<h3>Quick start on Linux (SocketCAN)</h3>
+<pre class="listing">
+sudo ip link set can0 up type can bitrate 500000 dbitrate 2000000 fd on
+candump can0
+cansend can0 123#1122334455667788          # classic CAN frame
+cansend can0 123##1AABBCCDDEEFF0011        # CAN FD frame with bit-rate switch
+</pre>
+
+<h3>Quick start in Python</h3>
+<pre class="listing">
+import can
+bus = can.Bus(interface="socketcan", channel="can0", fd=True)        # Linux, CAN FD
+# bus = can.Bus(interface="gs_usb", channel=0, bitrate=500000)       # Windows / macOS, classic CAN
+bus.send(can.Message(arbitration_id=0x123, data=bytes(range(16)), is_fd=True, bitrate_switch=True))
+print(bus.recv(1.0))
+</pre>
+
+<h3>How it was tested</h3>
+<p>Firmware 0x0005 was tested on two adapters wired CAN-to-CAN: classic CAN 125k, 250k, 500k and 1M; CAN FD 500k/1M, 500k/2M and 1M/4M, every FD frame length with and without BRS, 300 back-to-back 64-byte frames, both adapters sending at once; simulated USB supply cuts of 0.5 to 3 s (the channel restarts by itself, no frame lost); opening and closing under traffic, a killed PC program, listen-only and a wrong bit rate on the bus. The results of each version are listed in the <a href="https://github.com/ucandevices/CFUC-ISO/blob/main/docs/firmware-notes.md">firmware notes</a>.</p>
+
+                </div>
+                <div id="tc_device" class="">
+<h3>Hardware</h3>
+<p>The adapter uses a WCH CH32L103 RISC-V microcontroller with a built-in CAN FD controller and a CA-IS2062A isolated CAN FD transceiver; the isolated side is switched on only when the USB supply is good. The PCB is designed in KiCad; the hardware files will be published in the <a href="https://github.com/ucandevices/CFUC-ISO">GitHub repository</a> later.</p>
+<h3>Software</h3>
+<p>The firmware is C code, built with the xPack <code>riscv-none-elf-gcc</code> and <code>python build.py</code> (or <code>make</code>). It consists of a USB bootloader and the gs_usb application. The newest firmware is <a href="https://github.com/ucandevices/CFUC-ISO/releases/tag/v0x0005">0x0005</a>; every release lists its changes and how it was tested.
+    All sources, <a href="https://github.com/ucandevices/CFUC-ISO/releases">releases</a> and build instructions are on <a href="https://github.com/ucandevices/CFUC-ISO">GitHub</a>.</p>
+
+<h3>Uploading new software</h3>
+<p>No jumper and no opening the case: download <code>cfuc-iso-gsusb-&lt;version&gt;.bin</code> from the <a href="https://github.com/ucandevices/CFUC-ISO/releases/latest">latest release</a> and run</p>
+<pre class="listing">
+pip install pyserial pyusb libusb-package
+python tools/cfuc_flash.py cfuc-iso-gsusb-0x0005.bin
+</pre>
+<p>The tool switches the running adapter into its bootloader over USB, writes and checks the new firmware and starts it. If the update is interrupted, the adapter stays in the bootloader (red LED blinking); just run the tool again. With several adapters connected, choose one with <code>--serial</code>.</p>
+                </div>
+                <div id="tc_td" class="">
+<h3>Tools</h3>
+
+<div class="card card-block">
+	<p><b>CFUC Viewer CAN</b> is the CAN / CAN FD version of our UCCBViewer GUI (the one used for the USB LIN converter): frame trace with the adapter's timestamps, monitor view that highlights changing data, compose &amp; send with repeat, a transmit list of periodic frames, UDS / diagnostics over ISO-TP (classic or FD), logging in <code>candump -L</code> or CSV format, bus state with error counters. Windows: one <code>cfucViewer.exe</code>, nothing to install. Linux: runs from source on SocketCAN.<br>
+    <a href="https://github.com/ucandevices/CFUC-ISO/releases/latest"><i class="fa fa-github-square"></i> Download CFUC Viewer CAN (cfucViewer.exe)</a>
+	<a href="#" class="pop"> <img id="imageresource" loading="lazy" src="cfuc_iso/viewer.webp" class="img-responsive" alt="CFUC Viewer CAN showing classic CAN and CAN FD frames" width="1280" height="820"> </a>
+    </p>
+</div>
+
+<h4>SocketCAN and can-utils (Linux)</h4>
+<p>The adapter is a standard SocketCAN interface: <code>candump</code>, <code>cansend</code>, <code>cangen</code>, <code>canplayer</code>, Wireshark, python-can <code>socketcan</code> and every other SocketCAN tool work with CAN FD.</p>
+
+<h4>CANgaroo (GUI analyzer)</h4>
+<p><a href="https://github.com/Schildkroet/CANgaroo">CANgaroo</a> is an open source CAN / CAN FD bus analyzer. It supports gs_usb adapters through SocketCAN on Linux and through its CandleApi driver on Windows (no driver install).</p>
+
+<h4>python-can</h4>
+<p>On Linux use <code>interface="socketcan"</code> (CAN FD). On Windows and macOS, python-can's <code>gs_usb</code> interface works for classic CAN (<code>pip install python-can gs_usb libusb-package</code>).</p>
+
+<h4>AI agents (MCP server)</h4>
+<p><b>ucan-can-mcp</b> is an MCP server that lets an AI agent (Claude, ChatGPT, Copilot and other MCP clients) sniff, reverse-engineer and diagnose a CAN / CAN FD bus: capture traffic with per-id periods and changing bits, detect the bit rate, decode and encode signals from a DBC file, and run UDS requests over ISO-TP.
+It is read-only by default; sending frames needs <code>--allow-transmit</code>. Install the wheel from the <a href="https://github.com/ucandevices/CFUC-ISO/releases/latest">latest release</a> and register it as a stdio server:</p>
+<pre class="listing">
+pip install ucan_can_mcp-0.1.0-py3-none-any.whl
+{"mcpServers": {"can": {"command": "ucan-can-mcp", "args": ["--bitrate", "500000", "--data-bitrate", "2000000"]}}}
+</pre>
+<p><code>ucan-can-mcp --mock</code> runs it on a simulated bus, without an adapter. Source and documentation: <a href="https://github.com/ucandevices/CFUC-ISO/tree/main/mcp_package">mcp_package on GitHub</a>.</p>
+
+<div class="modal fade" id="imagemodal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-body">
+      	<button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+        <img src="" class="imagepreview" style="width: 100%;"  alt="Enlarged product image">
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+		$('.pop').on('click', function() {
+			$('.imagepreview').attr('src', $(this).find('img').attr('src'));
+			$('#imagemodal').modal('show');
+		});
+});
+</script>
+                </div>
+            </div>
+            <!-- Questions / contact CTA -->
+            <div class="text-center" style="margin: 40px 0;">
+                <h3>Questions about the CFUC-ISO?</h3>
+                <p>
+                    <a class="btn btn-default" href="https://github.com/ucandevices/CFUC-ISO/issues" rel="noopener"><i class="fa fa-github"></i> Open a GitHub issue</a>
+                    <a class="btn btn-default" href="mailto:devices.ucan@gmail.com"><i class="fa fa-envelope"></i> Email us</a>
+                </p>
+            </div>
+        </div>
+
+
+    </section>
+
+
+    <div class="container" style="margin-top:20px;">
+    <p style="text-align:justify; font-size:75%">
+    Product and its documentation is supplied on an as-is basis and no warranty as to their suitability for any particular purpose is either made or implied. Producer will not accept any claim for damages howsoever arising as a result of use or failure of this product. This product is not intended for use in any medical appliance, device or system in which the failure of the product might reasonably be expected to result in personal injury.
+</p>
+</div>
+
+    <!-- jQuery -->
+    <script src="js/jquery.js"></script>
+
+    <!-- Bootstrap Core JavaScript -->
+    <script src="js/bootstrap.min.js"></script>
+
+    <!-- Plugin JavaScript -->
+    <script src="js/jquery.easing.min.js"></script>
+    <script src="js/jquery.fittext.js"></script>
+    <script src="js/wow.min.js"></script>
+
+    <!-- Custom Theme JavaScript -->
+    <script src="js/creative.js"></script>
+</body>
+
+</html>
