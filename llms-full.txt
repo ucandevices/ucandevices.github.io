@@ -10,7 +10,7 @@ HTML pages.
 ## USB LIN Converter (uLC)
 
 Canonical URL: https://ucandevices.github.io/ulc.html
-GitHub: https://github.com/uCAN-LIN/LinUSBConverter
+GitHub: https://github.com/ucandevices/LinUSBConverter
 
 ### What it is
 
