@@ -102,7 +102,7 @@
           "name": "Is the firmware open source?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Both firmware and hardware are open source on GitHub at https://github.com/uCAN-LIN/LinUSBConverter. The device also has a USB DFU bootloader for in-field updates."
+            "text": "Yes. Both firmware and hardware are open source on GitHub at https://github.com/ucandevices/LinUSBConverter. The device also has a USB DFU bootloader for in-field updates."
           }
         }
       ]
@@ -173,7 +173,7 @@
                     <ul class="dropdown-menu">
                         <li><a href="https://github.com/UsbCANConverter-UCCbasic" rel="noopener">USB CAN Converter</a></li>
                         <li><a href="https://github.com/ucandevices/CFUC-ISO" rel="noopener">Isolated USB CAN FD Adapter</a></li>
-                        <li><a href="https://github.com/uCAN-LIN/LinUSBConverter" rel="noopener">USB LIN Converter</a></li>
+                        <li><a href="https://github.com/ucandevices/LinUSBConverter" rel="noopener">USB LIN Converter</a></li>
                         <li><a href="https://github.com/ucandevices/SENTToUSB" rel="noopener">SENT USB Converter</a></li>
                         <li><a href="https://github.com/CanEthernetConverter" rel="noopener">CAN Log/Eth Converter</a></li>
                         <li><a href="https://github.com/UsbCANConverter-UCCbasic/uCCB-mPICe" rel="noopener">USB CAN Converter mPCIe</a></li>
@@ -200,7 +200,7 @@
                         <a class="btn btn-default btn-lg" href="https://lectronz.com/products/usb-lin-converter" rel="noopener">Buy on Lectronz</a>
                         <a class="btn btn-default btn-lg" href="https://kamami.pl/konwertery-can/580287-luc-konwerter-usb-magistrala-lin-5906623421145.html" rel="noopener">Buy on Kamami</a>
                         <a class="btn btn-default btn-lg" href="https://elty.pl/pl/p/Konwerter-magistrali-LIN-na-USB-LUC-TJA1028-/3705" rel="noopener">Buy on Elty</a>
-                        <a class="btn btn-default btn-lg" href="https://github.com/uCAN-LIN/LinUSBConverter" rel="noopener">Source on GitHub</a>
+                        <a class="btn btn-default btn-lg" href="https://github.com/ucandevices/LinUSBConverter" rel="noopener">Source on GitHub</a>
                     </p>
                     <hr class="primary">
                 </div>
@@ -430,22 +430,22 @@ T00A643001A5
                 <div id="tc_device" class="">
                     <!-- inlined from usblinconverter/sources.html -->
 <h3>Hardware</h3>
-<p>The converter uses an ST STM32F042 microcontroller. The PCB is designed in KiCad. All source files are available on GitHub <a href="https://github.com/uCAN-LIN/LinUSBConverter">here</a>.
+<p>The converter uses an ST STM32F042 microcontroller. The PCB is designed in KiCad. All source files are available on GitHub <a href="https://github.com/ucandevices/LinUSBConverter">here</a>.
 <img class="img-responsive" loading="lazy" decoding="async" src="usblinconverter/schm.svg" alt="USB LIN Converter schematic" width="1200" height="849" style="max-width: 100%; height: auto;">
 </p>
 <h3>Software</h3>
-<p>Converter software is pure C code, built with <code>make</code> (arm-none-eabi-gcc) or the free STM32CubeIDE. The newest firmware is <a href="https://github.com/uCAN-LIN/LinUSBConverter/releases/tag/3.10">3.10</a> (timestamps, automatic checksum, slcand sniffing); every release lists its changes and how it was tested.
-    All sources and <a href="https://github.com/uCAN-LIN/LinUSBConverter/releases">releases</a> with compilation instructions are available in our github <a href="https://github.com/uCAN-LIN/LinUSBConverter">here</a>.</p>
+<p>Converter software is pure C code, built with <code>make</code> (arm-none-eabi-gcc) or the free STM32CubeIDE. The newest firmware is <a href="https://github.com/ucandevices/LinUSBConverter/releases/tag/3.13">3.13</a> (exact master schedule timing and timestamps; 3.10 added timestamps, automatic checksum and slcand sniffing); every release lists its changes and how it was tested.
+    All sources and <a href="https://github.com/ucandevices/LinUSBConverter/releases">releases</a> with compilation instructions are available in our github <a href="https://github.com/ucandevices/LinUSBConverter">here</a>.</p>
 
 <h3>Uploading new software</h3>
-<p>The uLC has an embedded USB DFU bootloader. Send <code>boot</code> over the COM port to enter it, then flash the <code>.bin</code> from the <a href="https://github.com/uCAN-LIN/LinUSBConverter/releases">latest release</a> with STM32CubeProgrammer, see this <a href="https://www.youtube.com/watch?v=-gnX25AGyI0">tutorial</a>.</p>
+<p>The uLC has an embedded USB DFU bootloader. Send <code>boot</code> over the COM port to enter it, then flash the <code>.bin</code> from the <a href="https://github.com/ucandevices/LinUSBConverter/releases">latest release</a> with STM32CubeProgrammer, see this <a href="https://www.youtube.com/watch?v=-gnX25AGyI0">tutorial</a>.</p>
 <!-- /inlined -->
                 </div>
                 <div id="tc_td" class="">
                     <!-- inlined from usblinconverter/tools.html -->
 <h3>Tools</h3>
 <h4>Python support</h4>
-<p>The <a href="https://pypi.org/project/ucan-lin/">ucan-lin</a> Python library (<code>pip install ucan-lin</code>) supports LDF parsing, LIN frame (PID) encoding/decoding, LIN master, slave and monitor, converter timestamps and classic/enhanced/automatic checksum. Source code and examples are <a href="https://github.com/uCAN-LIN/LinUSBConverter/tree/master/python_lib">here</a>.
+<p>The <a href="https://pypi.org/project/ucan-lin/">ucan-lin</a> Python library (<code>pip install ucan-lin</code>) supports LDF parsing, LIN frame (PID) encoding/decoding, LIN master, slave and monitor, converter timestamps and classic/enhanced/automatic checksum. Source code and examples are <a href="https://github.com/ucandevices/LinUSBConverter/tree/master/python_lib">here</a>.
 </p>
 
 <h4>CANgaroo (GUI analyzer)</h4>
@@ -465,7 +465,7 @@ It is read-only by default; sending frames and acting as master or slave needs <
 <pre class="listing">
 {"mcpServers": {"lin": {"command": "uvx", "args": ["ucan-lin-mcp", "--port", "COM3"]}}}
 </pre>
-<p><code>uvx ucan-lin-mcp --mock</code> runs it on a simulated bus, without a converter. Source and documentation: <a href="https://github.com/uCAN-LIN/LinUSBConverter#ai-agents-mcp-server">here</a>.</p>
+<p><code>uvx ucan-lin-mcp --mock</code> runs it on a simulated bus, without a converter. Source and documentation: <a href="https://github.com/ucandevices/LinUSBConverter#ai-agents-mcp-server">here</a>.</p>
 
 <h4>Serial port</h4>
 <p>The uLC works with any serial terminal (e.g. PuTTY) on any operating system; the commands are listed in the About section.
@@ -505,7 +505,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="text-center" style="margin: 40px 0;">
                 <h3>Questions about the USB LIN Converter?</h3>
                 <p>
-                    <a class="btn btn-default" href="https://github.com/uCAN-LIN/LinUSBConverter/issues" rel="noopener"><i class="fa fa-github"></i> Open a GitHub issue</a>
+                    <a class="btn btn-default" href="https://github.com/ucandevices/LinUSBConverter/issues" rel="noopener"><i class="fa fa-github"></i> Open a GitHub issue</a>
                     <a class="btn btn-default" href="mailto:devices.ucan@gmail.com"><i class="fa fa-envelope"></i> Email us</a>
                 </p>
             </div>
