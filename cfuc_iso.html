@@ -258,6 +258,11 @@
   </div>
 </div>
 
+<h3>Isolation (schematic detail)</h3>
+<p>The CA-IS2062A combines the CAN FD transceiver, the digital isolation and an isolated DC-DC converter in one package: its VISOOUT output powers the field side (VISOIN), so the CAN side needs no external supply. USB ground (GND) and the bus ground (GND_ISO) are separated by the isolation barrier, bridged only by two 1 nF / 3 kV capacitors in series (C21, C22) for EMC. On the field side a PESD2CAN diode protects CAN H / CAN L, and SW1 switches the 120 &Omega; terminator.</p>
+<img class="img-responsive" loading="lazy" src="cfuc_iso/schematic_isolation.webp" alt="CFUC-ISO schematic detail: CA-IS2062A isolated CAN FD transceiver, isolation barrier between GND and GND_ISO, PESD2CAN protection and switchable 120 ohm termination" width="1242" height="979" style="max-width: 760px; width: 100%; height: auto;">
+<p class="text-muted">Part of the schematic: CAN FD isolator (left of the barrier) and field side (right).</p>
+
 <h3>Connector and LEDs</h3>
 <p>The labels below are engraved on the case; both LEDs are visible through holes in the case.</p>
 <table class="table-bordered">
@@ -293,21 +298,21 @@ print(bus.recv(1.0))
 </pre>
 
 <h3>How it was tested</h3>
-<p>Firmware 0x0005 was tested on two adapters wired CAN-to-CAN: classic CAN 125k, 250k, 500k and 1M; CAN FD 500k/1M, 500k/2M and 1M/4M, every FD frame length with and without BRS, 300 back-to-back 64-byte frames, both adapters sending at once; simulated USB supply cuts of 0.5 to 3 s (the channel restarts by itself, no frame lost); opening and closing under traffic, a killed PC program, listen-only and a wrong bit rate on the bus. The results of each version are listed in the <a href="https://github.com/ucandevices/CFUC-ISO/blob/main/docs/firmware-notes.md">firmware notes</a>.</p>
+<p>Firmware 0x0006 was tested on two adapters wired CAN-to-CAN: classic CAN 125k, 250k, 500k and 1M; CAN FD 500k/1M, 500k/2M and 1M/4M, every FD frame length with and without BRS, 300 back-to-back 64-byte frames, both adapters sending at once; simulated USB supply cuts of 0.5 to 3 s (the channel restarts by itself, no frame lost); opening and closing under traffic, a killed PC program, listen-only and a wrong bit rate on the bus. The results of each version are listed in the <a href="https://github.com/ucandevices/CFUC-ISO/blob/main/docs/firmware-notes.md">firmware notes</a>.</p>
 
                 </div>
                 <div id="tc_device" class="">
 <h3>Hardware</h3>
 <p>The adapter uses a WCH CH32L103 RISC-V microcontroller with a built-in CAN FD controller and a CA-IS2062A isolated CAN FD transceiver; the isolated side is switched on only when the USB supply is good. The PCB is designed in KiCad; the hardware files will be published in the <a href="https://github.com/ucandevices/CFUC-ISO">GitHub repository</a> later.</p>
 <h3>Software</h3>
-<p>The firmware is C code, built with the xPack <code>riscv-none-elf-gcc</code> and <code>python build.py</code> (or <code>make</code>). It consists of a USB bootloader and the gs_usb application. The newest firmware is <a href="https://github.com/ucandevices/CFUC-ISO/releases/tag/v0x0005">0x0005</a>; every release lists its changes and how it was tested.
+<p>The firmware is C code, built with the xPack <code>riscv-none-elf-gcc</code> and <code>python build.py</code> (or <code>make</code>). It consists of a USB bootloader and the gs_usb application. The newest firmware is <a href="https://github.com/ucandevices/CFUC-ISO/releases/tag/v0x0006">0x0006</a>; every release lists its changes and how it was tested.
     All sources, <a href="https://github.com/ucandevices/CFUC-ISO/releases">releases</a> and build instructions are on <a href="https://github.com/ucandevices/CFUC-ISO">GitHub</a>.</p>
 
 <h3>Uploading new software</h3>
 <p>No jumper and no opening the case: download <code>cfuc-iso-gsusb-&lt;version&gt;.bin</code> from the <a href="https://github.com/ucandevices/CFUC-ISO/releases/latest">latest release</a> and run</p>
 <pre class="listing">
 pip install pyserial pyusb libusb-package
-python tools/cfuc_flash.py cfuc-iso-gsusb-0x0005.bin
+python tools/cfuc_flash.py cfuc-iso-gsusb-0x0006.bin
 </pre>
 <p>The tool switches the running adapter into its bootloader over USB, writes and checks the new firmware and starts it. If the update is interrupted, the adapter stays in the bootloader (red LED blinking); just run the tool again. With several adapters connected, choose one with <code>--serial</code>.</p>
                 </div>
