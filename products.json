@@ -88,17 +88,6 @@
         "hidden": true
     },
     {
-        "title": "USB Relay",
-        "desc": "",
-        "category": "DEVICES",
-        "img": "img/products/usb_relay.webp",
-        "link": "https://www.tindie.com/products/lll7/usb-relay/",
-        "github": "",
-        "tindieId": 15368,
-        "tindieUrl": "https://www.tindie.com/products/lll7/usb-relay/",
-        "hidden": true
-    },
-    {
         "title": "USB 12V converter",
         "desc": "",
         "category": "DEVICES",
