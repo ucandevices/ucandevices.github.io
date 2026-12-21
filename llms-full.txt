@@ -153,7 +153,7 @@ section describes the original 1-channel dongle.
 
 ### What it is
 
-The SENT USB Converter decodes SAE J2716 / ISO 21097 SENT automotive sensor
+The SENT USB Converter decodes SAE J2716 SENT automotive sensor
 signals and streams the decoded frames to a PC over a USB CDC virtual COM
 port using the SLCAN text protocol. It also supports a TX mode for
 synthesizing and transmitting SENT frames from the PC. No proprietary driver
@@ -161,7 +161,7 @@ is required on Windows 10+, Linux or macOS.
 
 ### Features
 
-- SAE J2716 / ISO 21097 SENT receive and decode
+- SAE J2716 SENT receive and decode
 - Auto-detect tick period, nibble count and CRC mode (Learn mode)
 - Supports multiple nibble sensors
 - Both CRC modes: DATA_ONLY and STATUS_AND_DATA
@@ -281,8 +281,8 @@ responds with 0x07 (BEL).
 
 ### Common questions
 
-- What is SENT? SENT (Single Edge Nibble Transmission) is the SAE J2716 /
-  ISO 21097 protocol used by many modern automotive sensors (pressure,
+- What is SENT? SENT (Single Edge Nibble Transmission) is the SAE J2716
+  protocol used by many modern automotive sensors (pressure,
   position, throttle, MAP) to deliver digital data on a single wire.
 - Why use this converter? Commercial SENT analyzers from automotive tool
   vendors typically cost hundreds to thousands of euros; this is an open
