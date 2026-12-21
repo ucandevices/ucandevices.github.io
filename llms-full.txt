@@ -311,7 +311,9 @@ port on Windows, Linux and macOS.
 Canonical URL: https://ucandevices.github.io/cfuc_iso.html
 GitHub: https://github.com/ucandevices/CFUC-ISO
 
-Galvanically isolated (2.5 kVrms) CAN FD and classic CAN to USB-C adapter
+Galvanically isolated CAN FD and classic CAN to USB-C adapter (transceiver
+barrier rated 2.5 kVrms, UL 1577 component rating; functional isolation for
+low-voltage buses, not safety insulation)
 (WCH CH32L103, CA-IS2062A isolated transceiver). CAN FD up to 1 Mbit/s
 nominal / 4 Mbit/s data, classic CAN 10k-1M. gs_usb / candleLight compatible: Linux
 in-kernel gs_usb driver (SocketCAN can0, can-utils, python-can socketcan);

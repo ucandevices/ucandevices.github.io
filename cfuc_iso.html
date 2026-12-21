@@ -6,7 +6,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Isolated USB CAN FD adapter (CFUC-ISO): CAN FD up to 1M/4M, classic CAN, 2.5 kVrms isolation. gs_usb: SocketCAN on Linux, no driver on Windows. Open source.">
+    <meta name="description" content="Isolated USB CAN FD adapter (CFUC-ISO): CAN FD up to 1M/4M, classic CAN, isolation barrier rated 2.5 kVrms. gs_usb: SocketCAN on Linux, no driver on Windows. Open source firmware.">
     <meta name="keywords" content="isolated CAN FD USB adapter, USB-C CAN FD, gs_usb, candleLight, SocketCAN CAN FD, CAN FD interface Linux, CAN FD Windows no driver, isolated CAN adapter, CAN FD sniffer, python-can CAN FD">
     <meta name="author" content="uCanDevices">
     <link rel="canonical" href="https://ucandevices.github.io/cfuc_iso.html">
@@ -14,7 +14,7 @@
     <!-- Open Graph -->
     <meta property="og:type" content="product">
     <meta property="og:title" content="Isolated USB CAN FD Adapter (CFUC-ISO) - gs_usb, SocketCAN">
-    <meta property="og:description" content="Open source isolated USB CAN FD adapter. CAN FD up to 1M/4M, galvanic isolation, SocketCAN on Linux, no driver on Windows.">
+    <meta property="og:description" content="Isolated USB CAN FD adapter with open source firmware. CAN FD up to 1M/4M, galvanic isolation, SocketCAN on Linux, no driver on Windows.">
     <meta property="og:url" content="https://ucandevices.github.io/cfuc_iso.html">
     <meta property="og:image" content="https://ucandevices.github.io/img/products/cfuc_iso.webp">
     <meta property="og:site_name" content="uCanDevices">
@@ -22,7 +22,7 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Isolated USB CAN FD Adapter (CFUC-ISO)">
-    <meta name="twitter:description" content="Open source isolated USB CAN FD adapter: gs_usb / candleLight, SocketCAN on Linux, no driver on Windows.">
+    <meta name="twitter:description" content="Isolated USB CAN FD adapter, open source firmware: gs_usb / candleLight, SocketCAN on Linux, no driver on Windows.">
     <meta name="twitter:image" content="https://ucandevices.github.io/img/products/cfuc_iso.webp">
 
     <title>Isolated USB CAN FD Adapter (CFUC-ISO) - gs_usb, SocketCAN</title>
@@ -104,7 +104,7 @@
       "name": "Is the CAN side isolated from the PC?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. A CA-IS2062A isolated CAN FD transceiver with built-in isolated supply (2.5 kVrms isolation) separates the CAN side, including its ground, from USB. The isolated side is powered from USB, so no external supply is needed."
+        "text": "Yes. A CA-IS2062A isolated CAN FD transceiver with built-in isolated supply (barrier rated 2.5 kVrms, component rating) separates the CAN side, including its ground, from USB. It is functional isolation for low-voltage buses, not safety insulation. The isolated side is powered from USB, so no external supply is needed."
       }
     },
     {
@@ -228,11 +228,11 @@
                 <div id="tc_desc" class="">
 
 <h3>Description</h3>
-<p>The CFUC-ISO connects a PC to a CAN or CAN FD bus over USB-C. The CAN side is galvanically isolated from the USB side, so ground loops and bus transients do not reach the PC. Features:</p>
+<p>The CFUC-ISO connects a PC to a CAN or CAN FD bus over USB-C. The CAN side is galvanically isolated from the USB side: this breaks ground loops and keeps the bus ground, common-mode voltage and bus transients away from the PC. Features:</p>
 <ul>
-  <li>CAN FD (ISO 11898-1:2015) up to 1 Mbit/s nominal and 4 Mbit/s data rate, with or without bit-rate switching (BRS)</li>
+  <li>CAN FD frames per ISO 11898-1:2015, ISO 11898-2:2016 transceiver, up to 1 Mbit/s nominal and 4 Mbit/s data rate, with or without bit-rate switching (BRS)</li>
   <li>Classic CAN from 10 kbit/s to 1 Mbit/s; standard, extended and remote frames</li>
-  <li><b>Galvanic isolation, 2.5 kVrms</b>, of the CAN side (CA-IS2062A isolated CAN FD transceiver with built-in isolated supply), powered from USB: no external supply needed</li>
+  <li><b>Galvanic isolation</b> of the CAN side by the CA-IS2062A isolated CAN FD transceiver with built-in isolated supply (barrier rated 2.5 kVrms for 1 minute, UL 1577 component rating), powered from USB: no external supply needed. This is functional isolation for measurement and ground-loop protection, not safety insulation against electric shock: connect the adapter to low-voltage buses only</li>
   <li><b>gs_usb / candleLight compatible</b>: Linux uses its in-kernel <code>gs_usb</code> driver, so the adapter is a normal SocketCAN interface (<code>can0</code>)</li>
   <li><b>No driver installation on Windows 10/11</b>: the adapter tells Windows to use its built-in WinUSB driver</li>
   <li>Normal, listen-only (silent), loopback and one-shot modes; hardware timestamps in microseconds</li>
@@ -252,8 +252,8 @@
     <p class="text-center text-muted">Top: USB-C, CH32L103 microcontroller, CA-IS2062A isolated transceiver, termination switch, CAN terminal</p>
   </div>
   <div class="col-md-6">
-    <img class="img-responsive" loading="lazy" src="cfuc_iso/bottom.webp" alt="Isolated USB CAN FD adapter CFUC-ISO - bottom side of the PCB, isolated 2.5 kVrms" width="1200" height="519">
-    <p class="text-center text-muted">Bottom: isolation barrier (2.5 kVrms), terminal labels H / L / G</p>
+    <img class="img-responsive" loading="lazy" src="cfuc_iso/bottom.webp" alt="Isolated USB CAN FD adapter CFUC-ISO - bottom side of the PCB with the isolation gap" width="1200" height="519">
+    <p class="text-center text-muted">Bottom: isolation gap between the USB side and the CAN side, terminal labels H / L / G</p>
   </div>
 </div>
 
@@ -381,7 +381,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     <div class="container" style="margin-top:20px;">
     <p style="text-align:justify; font-size:75%">
-    Product and its documentation is supplied on an as-is basis and no warranty as to their suitability for any particular purpose is either made or implied. Producer will not accept any claim for damages howsoever arising as a result of use or failure of this product. This product is not intended for use in any medical appliance, device or system in which the failure of the product might reasonably be expected to result in personal injury.
+    This product is a development and test tool intended for technically qualified users in a laboratory, workshop or bench-test environment; it is not a finished consumer appliance. Connect it only to low-voltage circuits, never to mains voltage. Sending frames or signals into a vehicle or machine network can change how that vehicle or machine behaves: do not use the product in vehicles driven on public roads or in safety-critical systems. The product is not intended for use in any medical appliance, device or system in which the failure of the product might reasonably be expected to result in personal injury. The product and its documentation are supplied as is. To the extent permitted by applicable law, no warranty as to their suitability for any particular purpose is made or implied, and the producer accepts no liability for damages arising from the use or failure of the product. Statutory consumer rights are not affected.
 </p>
 </div>
 
