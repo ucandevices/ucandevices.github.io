@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Instrukcja obsługi i informacje o bezpieczeństwie po polsku: izolowany adapter USB CAN FD CFUC-ISO, konwerter USB LIN (LUC), konwerter SENT USB 1- i 4-kanałowy. Podłączenie, zasilanie, ostrzeżenia, utylizacja.">
+    <meta name="author" content="uCanDevices">
+    <link rel="canonical" href="https://ucandevices.github.io/instrukcja.html">
+    <title>Instrukcja i bezpieczeństwo – konwertery USB CAN, LIN, SENT | uCanDevices</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="font-awesome/css/font-awesome.min.css" type="text/css">
+    <link rel="stylesheet" href="css/animate.min.css" type="text/css">
+    <link rel="stylesheet" href="css/creative.css" type="text/css">
+    <link rel="stylesheet" href="css/simple-sidebar.css" type="text/css">
+<!-- Google tag (gtag.js) - GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZBYPZF7RV0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZBYPZF7RV0', { 'anonymize_ip': true });
+</script>
+<style>
+  .manual { max-width: 860px; margin: 0 auto; text-align: left; }
+  .manual h2 { margin-top: 40px; border-bottom: 2px solid #1E88E5; padding-bottom: 6px; }
+  .manual h3 { margin-top: 24px; }
+  .manual ul { padding-left: 22px; }
+  .manual li { margin-bottom: 6px; }
+  .warn { background: #FFF4E5; border-left: 5px solid #F57C00; padding: 14px 18px; margin: 20px 0; }
+  .note { background: #E3F0FC; border-left: 5px solid #1E88E5; padding: 14px 18px; margin: 20px 0; }
+  .toc a { margin-right: 14px; white-space: nowrap; }
+</style>
+</head>
+
+<body id="page-top">
+	<nav id="mainNav" class="navbar navbar-default navbar-fixed-top">
+    <div class="container-fluid">
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand page-scroll" href="index.html" title="uCanDevices - USB CAN, LIN and SENT converters">uCanDevices</a>
+        </div>
+        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+            <ul class="nav navbar-nav navbar-right">
+                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">Products <span class="caret"></span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="cfuc_iso.html">Isolated USB CAN FD Adapter</a></li>
+                        <li><a href="ulc.html">USB LIN Converter</a></li>
+                        <li><a href="sentusb.html">SENT USB Converter</a></li>
+                        <li><a href="sent4ch.html">SENT USB Converter 4CH</a></li>
+                        <li><a href="servo.html">USB Servo Controller</a></li>
+                        <li role="separator" class="divider"></li>
+                        <li><a href="uccb.html">USB CAN Converter <small class="text-muted">(discontinued)</small></a></li>
+                        <li><a href="cec.html">CAN Log/Eth Converter <small class="text-muted">(discontinued)</small></a></li>
+                        <li><a href="mpcie_uccb.html">USB CAN Converter mPCIe <small class="text-muted">(discontinued)</small></a></li>
+                        <li><a href="iolink.html">IO-Link USB/Ethernet Converter <small class="text-muted">(discontinued)</small></a></li>
+                    </ul>
+                </li>
+                <li><a class="page-scroll" href="buy.html">Buy</a></li>
+                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">GitHub <span class="caret"></span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="https://github.com/UsbCANConverter-UCCbasic" rel="noopener">USB CAN Converter</a></li>
+                        <li><a href="https://github.com/ucandevices/CFUC-ISO" rel="noopener">Isolated USB CAN FD Adapter</a></li>
+                        <li><a href="https://github.com/ucandevices/LinUSBConverter" rel="noopener">USB LIN Converter</a></li>
+                        <li><a href="https://github.com/ucandevices/SENTToUSB" rel="noopener">SENT USB Converter</a></li>
+                        <li><a href="https://github.com/CanEthernetConverter" rel="noopener">CAN Log/Eth Converter</a></li>
+                        <li><a href="https://github.com/UsbCANConverter-UCCbasic/uCCB-mPICe" rel="noopener">USB CAN Converter mPCIe</a></li>
+                        <li><a href="https://github.com/ucandevices/IO-LINK-Converter" rel="noopener">IO-Link USB/Ethernet Converter</a></li>
+                        <li><a href="https://github.com/ucandevices/UsbServoController" rel="noopener">USB Servo Controller</a></li>
+                    </ul>
+                </li>
+                <li><a href="https://www.youtube.com/@ucandevices9847" rel="noopener">YouTube</a></li>
+                <li><a class="page-scroll" href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<section id="services">
+<div class="container">
+<div class="manual">
+
+<h1 class="section-heading">Instrukcja obsługi i informacje o bezpieczeństwie</h1>
+<p>Dotyczy produktów uCanDevices: <b>CFUC-ISO</b> (izolowany adapter USB CAN FD), <b>LUC</b> (konwerter USB LIN), <b>konwertera SENT USB</b> (1 kanał) i <b>konwertera SENT USB 4CH</b>. Model i wersja są nadrukowane na płytce. Pełna dokumentacja techniczna (po angielsku) jest na stronach produktów.</p>
+<p class="toc"><a href="#bezpieczenstwo">Bezpieczeństwo</a><a href="#cfuc-iso">CFUC-ISO</a><a href="#lin">LUC (LIN)</a><a href="#sent1">SENT 1ch</a><a href="#sent4">SENT 4ch</a><a href="#utylizacja">Utylizacja</a><a href="#producent">Producent</a></p>
+
+<h2 id="bezpieczenstwo">Bezpieczeństwo</h2>
+<div class="warn">
+<ul>
+<li>Produkty są narzędziami do testów i rozwoju elektroniki dla osób z przygotowaniem technicznym (laboratorium, warsztat, stanowisko testowe). Nie są gotowymi urządzeniami konsumenckimi.</li>
+<li>Podłączaj je <b>tylko do obwodów niskiego napięcia (SELV)</b>. Nigdy nie łącz ich z napięciem sieciowym 230 V.</li>
+<li>Wysyłanie ramek lub sygnałów do sieci pojazdu lub maszyny może zmienić jej działanie. <b>Nie używaj produktów w pojazdach poruszających się po drogach publicznych ani w układach bezpieczeństwa.</b> Nie są przeznaczone do urządzeń medycznych.</li>
+<li>Płytki nie mają obudowy: chroń je przed wilgocią, kurzem, zwarciem metalowymi przedmiotami i wyładowaniami elektrostatycznymi (ESD). Przechowuj w woreczku antystatycznym.</li>
+<li>Podłączaj przewody przy odłączonym zasilaniu. Sprawdź biegunowość i napięcia przed podłączeniem.</li>
+<li>Temperatura pracy: warunki pokojowe/laboratoryjne. Nie zostawiaj urządzenia bez nadzoru w miejscach, gdzie zwarcie mogłoby spowodować szkody.</li>
+<li>Produkty zawierają małe elementy – przechowuj poza zasięgiem dzieci.</li>
+</ul>
+</div>
+
+<h2 id="cfuc-iso">CFUC-ISO – izolowany adapter USB CAN FD</h2>
+<h3>Zasilanie</h3>
+<ul>
+<li>Zasilanie wyłącznie z portu USB-C komputera. Strona CAN nie wymaga zasilania zewnętrznego.</li>
+<li>Strona CAN jest odizolowana galwanicznie od USB (izolacja funkcjonalna: przerywa pętle masy). <b>Nie jest to izolacja ochronna przed porażeniem</b> – nie podłączaj obwodów o niebezpiecznym napięciu.</li>
+</ul>
+<h3>Podłączenie</h3>
+<ul>
+<li>Zacisk śrubowy 3-pinowy, oznaczenia na płytce: <b>H</b> = CANH, <b>L</b> = CANL, <b>G</b> = izolowana masa CAN (nie jest połączona z masą USB).</li>
+<li>Terminacja 120 Ω: przełącznik <b>TERM</b> obok zacisku. Włącz, gdy adapter jest na końcu magistrali; wyłącz, gdy magistrala ma już oba terminatory.</li>
+<li>Windows 10/11: sterownik nie jest potrzebny (WinUSB). Linux: wbudowany sterownik gs_usb, interfejs SocketCAN <code>can0</code>.</li>
+<li>Prędkości: CAN 10 kbit/s – 1 Mbit/s, CAN FD do 1 Mbit/s (arbitraż) i 4 Mbit/s (dane).</li>
+</ul>
+<h3>Dioda LED</h3>
+<ul>
+<li>Szybkie miganie: zbyt niskie napięcie USB, strona CAN wyłączona – użyj innego portu lub kabla.</li>
+<li>Miganie 5 Hz: tryb aktualizacji oprogramowania. Jeśli aktualizacja została przerwana, uruchom ją ponownie.</li>
+</ul>
+<p>Więcej: <a href="cfuc_iso.html">strona produktu CFUC-ISO</a>.</p>
+
+<h2 id="lin">LUC – konwerter USB LIN</h2>
+<h3>Zasilanie</h3>
+<ul>
+<li>Układ jest zasilany z USB, ale <b>transceiver LIN wymaga zewnętrznego zasilania 4,5–28 V</b> (np. akumulator 12 V lub zasilacz laboratoryjny) podłączonego do wejścia zasilania LIN.</li>
+<li>Nie przekraczaj 28 V. Strona LIN jest odizolowana optycznie od USB (izolacja funkcjonalna, nie ochronna).</li>
+</ul>
+<h3>Podłączenie</h3>
+<ul>
+<li>Połącz linię LIN, zasilanie LIN i masę zgodnie z opisem wyprowadzeń na płytce i na stronie produktu.</li>
+<li>Terminacja mastera 1 kΩ: zworka lutowana J3 lub zworka na złączu J5. Zamknij ją tylko wtedy, gdy konwerter jest masterem magistrali.</li>
+<li>Urządzenie widoczne jest jako wirtualny port COM (Windows, Linux, macOS). Komendy ASCII zakończone znakiem CR; prędkości 19200 / 9600 bit/s lub własna.</li>
+</ul>
+<p>Więcej: <a href="ulc.html">strona produktu LUC</a>.</p>
+
+<h2 id="sent1">Konwerter SENT USB (1 kanał)</h2>
+<h3>Zasilanie</h3>
+<ul>
+<li>Konwerter jest zasilany z USB. <b>Czujnik zasilaj zgodnie z jego dokumentacją</b> (zwykle 5 V).</li>
+<li>Nie podawaj na wyprowadzenia płytki napięć wyższych niż 5 V.</li>
+</ul>
+<h3>Podłączenie</h3>
+<ul>
+<li>Sygnał SENT czujnika podłącz do pola <b>RX</b>, a masę czujnika do <b>GND</b> (wspólna masa).</li>
+<li>Rezystor podciągający jest zamontowany na płytce – zewnętrzny nie jest potrzebny.</li>
+<li>Urządzenie jest widoczne jako wirtualny port COM. Komendy ASCII zakończone znakiem CR. Tryb Learn sam wykrywa parametry nieznanego czujnika.</li>
+</ul>
+<p>Więcej: <a href="sentusb.html">strona produktu SENT USB</a>.</p>
+
+<h2 id="sent4">Konwerter SENT USB 4CH</h2>
+<h3>Zasilanie czujników (VS)</h3>
+<ul>
+<li>Napięcie VS na zaciskach jest wspólne dla wszystkich 4 kanałów: <b>5 V z USB</b> (przez ogranicznik prądu), gdy wejście J4 (EXT) jest niepodłączone, albo <b>zewnętrzne 5–16 V z J4</b>.</li>
+<li><b>Uwaga:</b> zewnętrzne 12 V trafia na wszystkie piny VS – nie używaj go z czujnikami zasilanymi tylko 5 V.</li>
+<li>Szybkie miganie LED (4 Hz): błąd zasilania czujników (np. przeciążenie lub zwarcie VS). Odłącz czujniki i sprawdź okablowanie.</li>
+</ul>
+<h3>Podłączenie</h3>
+<ul>
+<li>Każdy kanał ma zaciski <b>VS</b>, <b>SENTx</b> i <b>GND</b> opisane na płytce.</li>
+<li>Terminacja (10 kΩ + 2,2 nF) przełączana programowo dla każdego kanału: Auto / On / Off. Przy podsłuchu działającego połączenia ECU–czujnik ustaw tryb „listen only”.</li>
+<li>Każdy kanał może odbierać (dekodować czujnik) lub nadawać (emulować czujnik).</li>
+</ul>
+<p>Więcej: <a href="sent4ch.html">strona produktu SENT 4CH</a>.</p>
+
+<h2 id="utylizacja">Utylizacja</h2>
+<div class="note">
+<p>Symbol przekreślonego kosza oznacza, że zużytego sprzętu <b>nie wolno wyrzucać razem z odpadami komunalnymi</b>. Oddaj go do punktu selektywnego zbierania odpadów (PSZOK) albo do sklepu przy zakupie nowego sprzętu tego samego rodzaju. Elektronika może zawierać substancje szkodliwe dla środowiska i zdrowia; selektywna zbiórka umożliwia odzysk surowców.</p>
+<p style="margin-bottom:0">Woreczek antystatyczny wyrzuć do pojemnika na tworzywa sztuczne, karton – na papier.</p>
+</div>
+
+<h2 id="producent">Producent</h2>
+<p>uCAN Łukasz Juranek<br>
+Polska<br>
+e-mail: <a href="mailto:devices.ucan@gmail.com">devices.ucan@gmail.com</a><br>
+<!-- BDO: numer rejestrowy do uzupełnienia po wpisie --></p>
+<p style="font-size:85%">Produkty i dokumentacja są dostarczane w stanie „jak jest”. W zakresie dopuszczalnym przez prawo producent nie odpowiada za szkody wynikające z użycia produktów niezgodnie z tą instrukcją. Nie wyłącza to ani nie ogranicza ustawowych praw konsumenta.</p>
+
+<p style="margin-top:30px"><a href="index.html">English version of the website</a></p>
+
+</div>
+</div>
+</section>
+
+    <!-- jQuery -->
+    <script src="js/jquery.js"></script>
+
+    <!-- Bootstrap Core JavaScript -->
+    <script src="js/bootstrap.min.js"></script>
+
+    <!-- Plugin JavaScript -->
+    <script src="js/jquery.easing.min.js"></script>
+    <script src="js/jquery.fittext.js"></script>
+    <script src="js/wow.min.js"></script>
+
+    <!-- Custom Theme JavaScript -->
+    <script src="js/creative.js"></script>
+    
+
+</body>
+
+</html>
