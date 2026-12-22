@@ -30,43 +30,6 @@
         "tindieUrl": "https://www.tindie.com/products/lll7/sent-j2716-usb-converter/"
     },
     {
-        "title": "CAN LOG/ETH CONVERTER",
-        "desc": "Linux microcomputer with Ethernet and CAN",
-        "category": "DEVICES",
-        "img": "img/products/cec.webp",
-        "link": "cec.html",
-        "github": "https://github.com/CanEthernetConverter",
-        "tindieId": 10233,
-        "tindieUrl": "https://www.tindie.com/products/lll7/can-ethernet-converter-can-logger-linux-can/",
-        "hidden": true
-    },
-    {
-        "title": "USB CAN CONVERTER mPCIe adapter",
-        "desc": "Converter CAN signals with USB interface mini PIC express adapter",
-        "category": "DEVICES",
-        "img": "img/products/mpcie_uccb.webp",
-        "link": "mpcie_uccb.html",
-        "github": "https://github.com/UsbCANConverter-UCCbasic/uCCB-mPICe"
-    },
-    {
-        "title": "IO-LINK USB/Ethernet converter",
-        "desc": "Converter IO-LINK signals to USB/Ethernet interface ",
-        "category": "DEVICES",
-        "img": "img/products/iolink.webp",
-        "link": "iolink.html",
-        "github": "https://github.com/ucandevices/IO-LINK-Converter"
-    },
-    {
-        "title": "USB CAN CONVERTER",
-        "desc": "Converter CAN signals with USB and UART interfaces",
-        "category": "DEVICES",
-        "img": "img/products/uccb.webp",
-        "link": "uccb.html",
-        "github": "https://github.com/UsbCANConverter-UCCbasic",
-        "tindieId": 7931,
-        "tindieUrl": "https://www.tindie.com/products/lll7/isolated-usb-can-fd-adapter-cfuc-iso-2/"
-    },
-    {
         "title": "USB SERVO CONTROLLER",
         "desc": "12-channel servo controller over USB-C, Pololu Maestro protocol compatible",
         "category": "DEVICES",
@@ -97,5 +60,46 @@
         "tindieId": 15563,
         "tindieUrl": "https://www.tindie.com/products/lll7/usb-12v-converter/",
         "hidden": true
+    },
+    {
+        "title": "USB CAN CONVERTER",
+        "desc": "Converter CAN signals with USB and UART interfaces",
+        "category": "DEVICES",
+        "img": "img/products/uccb.webp",
+        "link": "uccb.html",
+        "github": "https://github.com/UsbCANConverter-UCCbasic",
+        "tindieId": 7931,
+        "tindieUrl": "https://www.tindie.com/products/lll7/isolated-usb-can-fd-adapter-cfuc-iso-2/",
+        "discontinued": true
+    },
+    {
+        "title": "CAN LOG/ETH CONVERTER",
+        "desc": "Linux microcomputer with Ethernet and CAN",
+        "category": "DEVICES",
+        "img": "img/products/cec.webp",
+        "link": "cec.html",
+        "github": "https://github.com/CanEthernetConverter",
+        "tindieId": 10233,
+        "tindieUrl": "https://www.tindie.com/products/lll7/can-ethernet-converter-can-logger-linux-can/",
+        "hidden": true,
+        "discontinued": true
+    },
+    {
+        "title": "USB CAN CONVERTER mPCIe adapter",
+        "desc": "Converter CAN signals with USB interface mini PIC express adapter",
+        "category": "DEVICES",
+        "img": "img/products/mpcie_uccb.webp",
+        "link": "mpcie_uccb.html",
+        "github": "https://github.com/UsbCANConverter-UCCbasic/uCCB-mPICe",
+        "discontinued": true
+    },
+    {
+        "title": "IO-LINK USB/Ethernet converter",
+        "desc": "Converter IO-LINK signals to USB/Ethernet interface ",
+        "category": "DEVICES",
+        "img": "img/products/iolink.webp",
+        "link": "iolink.html",
+        "github": "https://github.com/ucandevices/IO-LINK-Converter",
+        "discontinued": true
     }
 ]

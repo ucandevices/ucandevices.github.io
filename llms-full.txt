@@ -297,7 +297,9 @@ responds with 0x07 (BEL).
 
 ---
 
-## USB CAN Converter (UCCB)
+## USB CAN Converter (UCCB) - DISCONTINUED
+
+This product is discontinued and no longer sold; documentation is kept for existing users.
 
 Canonical URL: https://ucandevices.github.io/uccb.html
 GitHub: https://github.com/UsbCANConverter-UCCbasic
@@ -323,7 +325,9 @@ termination, firmware update over USB. Tools: CFUC Viewer CAN (Windows exe GUI:
 trace, monitor, transmit list, UDS over ISO-TP), ucan-can-mcp (MCP server for AI
 agents: monitor, bit-rate detection, DBC decode, UDS), two-board test suites.
 
-## CAN Ethernet Converter / CAN Logger
+## CAN Ethernet Converter / CAN Logger - DISCONTINUED
+
+This product is discontinued and no longer sold; documentation is kept for existing users.
 
 Canonical URL: https://ucandevices.github.io/cec.html
 GitHub: https://github.com/CanEthernetConverter
@@ -331,7 +335,9 @@ GitHub: https://github.com/CanEthernetConverter
 Linux microcomputer with CAN and Ethernet. Remote CAN-to-IP bridge and
 standalone CAN data logger. SocketCAN compatible.
 
-## USB CAN Converter - mini PCIe (UCCB-mPCIe)
+## USB CAN Converter - mini PCIe (UCCB-mPCIe) - DISCONTINUED
+
+This product is discontinued and no longer sold; documentation is kept for existing users.
 
 Canonical URL: https://ucandevices.github.io/mpcie_uccb.html
 GitHub: https://github.com/UsbCANConverter-UCCbasic/uCCB-mPICe
@@ -340,7 +346,9 @@ UCCB CAN-to-USB interface on a mini PCI Express form factor (connects over
 USB 2.0 via the mPCIe socket). Useful for industrial PCs and embedded x86
 platforms.
 
-## IO-Link USB / Ethernet Converter
+## IO-Link USB / Ethernet Converter - DISCONTINUED
+
+This product is discontinued and no longer sold; documentation is kept for existing users.
 
 Canonical URL: https://ucandevices.github.io/iolink.html
 GitHub: https://github.com/ucandevices/IO-LINK-Converter

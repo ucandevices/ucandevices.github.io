@@ -55,11 +55,11 @@
         {"@type": "ListItem", "position": 1, "url": "https://ucandevices.github.io/cfuc_iso.html",   "name": "Isolated USB CAN FD Adapter (CFUC-ISO)"},
         {"@type": "ListItem", "position": 2, "url": "https://ucandevices.github.io/ulc.html",        "name": "USB LIN Converter"},
         {"@type": "ListItem", "position": 3, "url": "https://ucandevices.github.io/sentusb.html",    "name": "SENT (SAE J2716) USB Converter"},
-        {"@type": "ListItem", "position": 4, "url": "https://ucandevices.github.io/cec.html",        "name": "CAN Ethernet Converter / Logger"},
-        {"@type": "ListItem", "position": 5, "url": "https://ucandevices.github.io/mpcie_uccb.html", "name": "USB CAN Converter - mPCIe"},
-        {"@type": "ListItem", "position": 6, "url": "https://ucandevices.github.io/iolink.html",     "name": "IO-Link USB / Ethernet Converter"},
-        {"@type": "ListItem", "position": 7, "url": "https://ucandevices.github.io/uccb.html",       "name": "USB CAN Converter (UCCB)"},
-        {"@type": "ListItem", "position": 8, "url": "https://ucandevices.github.io/servo.html",      "name": "USB Servo Controller"}
+        {"@type": "ListItem", "position": 4, "url": "https://ucandevices.github.io/servo.html",      "name": "USB Servo Controller"},
+        {"@type": "ListItem", "position": 5, "url": "https://ucandevices.github.io/uccb.html",       "name": "USB CAN Converter (UCCB) (discontinued)"},
+        {"@type": "ListItem", "position": 6, "url": "https://ucandevices.github.io/cec.html",        "name": "CAN Ethernet Converter / Logger (discontinued)"},
+        {"@type": "ListItem", "position": 7, "url": "https://ucandevices.github.io/mpcie_uccb.html", "name": "USB CAN Converter - mPCIe (discontinued)"},
+        {"@type": "ListItem", "position": 8, "url": "https://ucandevices.github.io/iolink.html",     "name": "IO-Link USB / Ethernet Converter (discontinued)"}
       ]
     }
     </script>
@@ -118,15 +118,16 @@
                 <li class="dropdown">
                     <a class="dropdown-toggle" data-toggle="dropdown" href="#">Products <span class="caret"></span></a>
                     <ul class="dropdown-menu">
-                        <li><a href="uccb.html">USB CAN Converter</a></li>
                         <li><a href="cfuc_iso.html">Isolated USB CAN FD Adapter</a></li>
                         <li><a href="ulc.html">USB LIN Converter</a></li>
                         <li><a href="sentusb.html">SENT USB Converter</a></li>
                         <li><a href="sent4ch.html">SENT USB Converter 4CH</a></li>
-                        <li><a href="cec.html">CAN Log/Eth Converter</a></li>
-                        <li><a href="mpcie_uccb.html">USB CAN Converter mPCIe</a></li>
-                        <li><a href="iolink.html">IO-Link USB/Ethernet Converter</a></li>
                         <li><a href="servo.html">USB Servo Controller</a></li>
+                        <li role="separator" class="divider"></li>
+                        <li><a href="uccb.html">USB CAN Converter <small class="text-muted">(discontinued)</small></a></li>
+                        <li><a href="cec.html">CAN Log/Eth Converter <small class="text-muted">(discontinued)</small></a></li>
+                        <li><a href="mpcie_uccb.html">USB CAN Converter mPCIe <small class="text-muted">(discontinued)</small></a></li>
+                        <li><a href="iolink.html">IO-Link USB/Ethernet Converter <small class="text-muted">(discontinued)</small></a></li>
                     </ul>
                 </li>
                 <li><a class="page-scroll" href="buy.html">Buy</a></li>
@@ -199,6 +200,8 @@
             #portfolio .row.no-gutter { display: flex; flex-wrap: wrap; }
             #portfolio .row.no-gutter > [class*="col-"] { display: flex; }
             #portfolio .row.no-gutter .portfolio-box { width: 100%; display: flex; flex-direction: column; }
+            #portfolio .portfolio-box { position: relative; }
+            #portfolio .disc-badge { position: absolute; top: 130px; left: 50%; transform: translate(-50%, -50%) rotate(-8deg); z-index: 2; background: transparent; color: #f05f40; border: 3px solid #f05f40; font-weight: 800; font-size: 22px; letter-spacing: 4px; text-transform: uppercase; padding: 6px 22px; border-radius: 4px; text-shadow: 0 0 4px #fff, 0 0 8px #fff; box-shadow: 0 0 6px rgba(255,255,255,.8), inset 0 0 6px rgba(255,255,255,.8); pointer-events: none; }
             #portfolio .row.no-gutter .portfolio-box > img {
                 flex-shrink: 0;
                 width: 100%;
@@ -262,45 +265,6 @@
                     </a>
                 </div>
                 <div class="col-lg-4 col-sm-6 col-img-center">
-                    <a href="cec.html" class="portfolio-box" title="CAN Log/Ethernet Converter - Linux microcomputer bridge">
-                        <img src="img/products/cec.webp" class="img-responsive" alt="CAN Ethernet Converter / Logger - Linux based CAN to Ethernet bridge" width="1021" height="802" loading="lazy">
-                        <div class="portfolio-box-caption">
-                            <div class="portfolio-box-caption-content">
-                                <div class="project-category text-faded">DEVICES</div>
-                                <div class="project-name">CAN LOG/ETH CONVERTER</div>
-                            </div>
-                        </div>
-                        <h3 class="text-center">CAN LOG/ETH CONVERTER</h3>
-                        <p class="text-center text-muted">Linux microcomputer with Ethernet and CAN</p>
-                    </a>
-                </div>
-                <div class="col-lg-4 col-sm-6 col-img-center">
-                    <a href="mpcie_uccb.html" class="portfolio-box" title="USB CAN Converter mPCIe adapter">
-                        <img src="img/products/mpcie_uccb.webp" class="img-responsive" alt="USB CAN Converter on mini PCI express adapter" width="800" height="591" loading="lazy">
-                        <div class="portfolio-box-caption">
-                            <div class="portfolio-box-caption-content">
-                                <div class="project-category text-faded">DEVICES</div>
-                                <div class="project-name">USB CAN CONVERTER mPCIe</div>
-                            </div>
-                        </div>
-                        <h3 class="text-center">USB CAN CONVERTER mPCIe adapter</h3>
-                        <p class="text-center text-muted">USB CAN converter on a mini PCIe card for industrial PCs</p>
-                    </a>
-                </div>
-                <div class="col-lg-4 col-sm-6 col-img-center">
-                    <a href="iolink.html" class="portfolio-box" title="IO-Link USB/Ethernet converter">
-                        <img src="img/products/iolink.webp" class="img-responsive" alt="IO-Link USB / Ethernet converter - IO-Link master interface" width="800" height="901" loading="lazy">
-                        <div class="portfolio-box-caption">
-                            <div class="portfolio-box-caption-content">
-                                <div class="project-category text-faded">DEVICES</div>
-                                <div class="project-name">IO-LINK USB/Ethernet</div>
-                            </div>
-                        </div>
-                        <h3 class="text-center">IO-LINK USB/Ethernet converter</h3>
-                        <p class="text-center text-muted">Converter IO-LINK signals to USB/Ethernet interface</p>
-                    </a>
-                </div>
-                <div class="col-lg-4 col-sm-6 col-img-center">
                     <a href="servo.html" class="portfolio-box" title="USB Servo Controller - 12 channel servo driver over USB-C">
                         <img src="img/products/servo.webp" class="img-responsive" alt="USB Servo Controller - 12 channel USB-C servo driver board" width="436" height="249" loading="lazy">
                         <div class="portfolio-box-caption">
@@ -315,15 +279,58 @@
                 </div>
                 <div class="col-lg-4 col-sm-6 col-img-center">
                     <a href="uccb.html" class="portfolio-box" title="USB CAN Converter - CAN bus to USB virtual COM port, SLCAN compatible">
+                        <span class="disc-badge">Discontinued</span>
                         <img src="img/products/uccb.webp" class="img-responsive" alt="USB CAN Converter (UCCB) - SLCAN compatible CAN to USB dongle" width="1200" height="718" loading="lazy">
                         <div class="portfolio-box-caption">
                             <div class="portfolio-box-caption-content">
-                                <div class="project-category text-faded">DEVICES</div>
+                                <div class="project-category text-faded">DISCONTINUED</div>
                                 <div class="project-name">USB CAN CONVERTER</div>
                             </div>
                         </div>
                         <h3 class="text-center">USB CAN CONVERTER</h3>
-                        <p class="text-center text-muted">CAN bus to USB and UART dongle, SLCAN compatible</p>
+                        <p class="text-center text-muted"><b>Discontinued</b> &middot; CAN bus to USB and UART dongle, SLCAN compatible</p>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-sm-6 col-img-center">
+                    <a href="cec.html" class="portfolio-box" title="CAN Log/Ethernet Converter - Linux microcomputer bridge">
+                        <span class="disc-badge">Discontinued</span>
+                        <img src="img/products/cec.webp" class="img-responsive" alt="CAN Ethernet Converter / Logger - Linux based CAN to Ethernet bridge" width="1021" height="802" loading="lazy">
+                        <div class="portfolio-box-caption">
+                            <div class="portfolio-box-caption-content">
+                                <div class="project-category text-faded">DISCONTINUED</div>
+                                <div class="project-name">CAN LOG/ETH CONVERTER</div>
+                            </div>
+                        </div>
+                        <h3 class="text-center">CAN LOG/ETH CONVERTER</h3>
+                        <p class="text-center text-muted"><b>Discontinued</b> &middot; Linux microcomputer with Ethernet and CAN</p>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-sm-6 col-img-center">
+                    <a href="mpcie_uccb.html" class="portfolio-box" title="USB CAN Converter mPCIe adapter">
+                        <span class="disc-badge">Discontinued</span>
+                        <img src="img/products/mpcie_uccb.webp" class="img-responsive" alt="USB CAN Converter on mini PCI express adapter" width="800" height="591" loading="lazy">
+                        <div class="portfolio-box-caption">
+                            <div class="portfolio-box-caption-content">
+                                <div class="project-category text-faded">DISCONTINUED</div>
+                                <div class="project-name">USB CAN CONVERTER mPCIe</div>
+                            </div>
+                        </div>
+                        <h3 class="text-center">USB CAN CONVERTER mPCIe adapter</h3>
+                        <p class="text-center text-muted"><b>Discontinued</b> &middot; USB CAN converter on a mini PCIe card for industrial PCs</p>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-sm-6 col-img-center">
+                    <a href="iolink.html" class="portfolio-box" title="IO-Link USB/Ethernet converter">
+                        <span class="disc-badge">Discontinued</span>
+                        <img src="img/products/iolink.webp" class="img-responsive" alt="IO-Link USB / Ethernet converter - IO-Link master interface" width="800" height="901" loading="lazy">
+                        <div class="portfolio-box-caption">
+                            <div class="portfolio-box-caption-content">
+                                <div class="project-category text-faded">DISCONTINUED</div>
+                                <div class="project-name">IO-LINK USB/Ethernet</div>
+                            </div>
+                        </div>
+                        <h3 class="text-center">IO-LINK USB/Ethernet converter</h3>
+                        <p class="text-center text-muted"><b>Discontinued</b> &middot; Converter IO-LINK signals to USB/Ethernet interface</p>
                     </a>
                 </div>
             </div>
