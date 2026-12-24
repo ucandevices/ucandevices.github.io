@@ -6,7 +6,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="USB LIN converter dongle - LIN 2.2A master, slave and bus monitor with optical isolation. Works on Windows, Linux and macOS as a virtual COM port (SLCAN compatible). Open source.">
+    <meta name="description" content="USB LIN converter dongle - LIN 2.2A master, slave and bus monitor with galvanic isolation. Works on Windows, Linux and macOS as a virtual COM port (SLCAN compatible). Open source.">
     <meta name="keywords" content="USB LIN converter, LIN bus sniffer, LIN bus monitor, LIN 2.2A USB, LIN 2.1 USB, LIN master USB, LIN slave USB, SLCAN LIN, automotive LIN dongle, LIN bus analyzer, cheap LIN tool">
     <meta name="author" content="uCanDevices">
     <link rel="canonical" href="https://ucandevices.github.io/ulc.html">
@@ -14,7 +14,7 @@
     <!-- Open Graph -->
     <meta property="og:type" content="product">
     <meta property="og:title" content="USB LIN Converter - LIN 2.2A Master, Slave and Bus Monitor Dongle">
-    <meta property="og:description" content="Open source USB LIN converter dongle. LIN 2.2A master / slave / monitor mode, optical isolation, SLCAN compatible. Plug-and-play on Windows, Linux and macOS.">
+    <meta property="og:description" content="Open source USB LIN converter dongle. LIN 2.2A master / slave / monitor mode, galvanic isolation, SLCAN compatible. Plug-and-play on Windows, Linux and macOS.">
     <meta property="og:url" content="https://ucandevices.github.io/ulc.html">
     <meta property="og:image" content="https://ucandevices.github.io/img/products/ulc.webp">
     <meta property="og:site_name" content="uCanDevices">
@@ -22,7 +22,7 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="USB LIN Converter - LIN 2.2A Master / Slave / Monitor Dongle">
-    <meta name="twitter:description" content="Open source USB LIN converter. Master, slave and sniffer mode, optical isolation, SLCAN compatible. Plug-and-play on Windows, Linux and macOS.">
+    <meta name="twitter:description" content="Open source USB LIN converter. Master, slave and sniffer mode, galvanic isolation, SLCAN compatible. Plug-and-play on Windows, Linux and macOS.">
     <meta name="twitter:image" content="https://ucandevices.github.io/img/products/ulc.webp">
 
     <title>USB LIN Converter - LIN 2.2A Master, Slave, Bus Monitor</title>
@@ -34,7 +34,7 @@
       "@type": "WebPage",
       "name": "USB LIN Converter (uLC)",
       "url": "https://ucandevices.github.io/ulc.html",
-      "description": "Open source USB LIN converter dongle. Supports LIN 2.2A master, slave and monitor mode, with optical isolation and a jumper-selectable 1 kΩ master termination. Enumerates as a virtual COM port and is SLCAN compatible, working out of the box on Windows, Linux and macOS.",
+      "description": "Open source USB LIN converter dongle. Supports LIN 2.2A master, slave and monitor mode, with galvanic isolation and a jumper-selectable 1 kΩ master termination. Enumerates as a virtual COM port and is SLCAN compatible, working out of the box on Windows, Linux and macOS.",
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": "https://ucandevices.github.io/img/products/ulc.webp"
@@ -83,10 +83,10 @@
         },
         {
           "@type": "Question",
-          "name": "Is the LIN side optically isolated from the USB host?",
+          "name": "Is the LIN side isolated from the USB host?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The LIN transceiver is optically isolated from the USB / PC side, which breaks ground loops between the vehicle and the PC and keeps the LIN supply away from the host. It is functional isolation for low-voltage (12 / 24 V) networks, not safety insulation. The LIN side needs an external 4.5 to 28 V supply, since USB only powers the MCU side."
+            "text": "Yes. A digital isolator separates the LIN transceiver from the USB / PC side, which breaks ground loops between the vehicle and the PC and keeps the LIN supply away from the host. It is functional isolation for low-voltage (12 / 24 V) networks, not safety insulation. The LIN side needs an external 4.5 to 28 V supply, since USB only powers the MCU side."
           }
         },
         {
@@ -204,6 +204,9 @@
                         <a class="btn btn-default btn-lg" href="https://elty.pl/pl/p/Konwerter-magistrali-LIN-na-USB-LUC-TJA1028-/3705" rel="noopener">Buy on Elty</a>
                         <a class="btn btn-default btn-lg" href="https://github.com/ucandevices/LinUSBConverter" rel="noopener">Source on GitHub</a>
                     </p>
+                    <p><b>$27</b> on Tindie ($23.65 each from 5 pcs), <b>&euro;24</b> on Lectronz.<br>
+                    Larger quantity, purchase order or invoice? <a href="mailto:devices.ucan@gmail.com?subject=USB%20LIN%20Converter%20quote">Email us for a quote</a>.</p>
+                    <img class="img-responsive center-block" style="max-width: 420px; width: 100%;" src="img/products/ulc.webp" alt="USB LIN converter - top view with USB-A plug and LIN screw terminal">
                     <hr class="primary">
                 </div>
             </div>
@@ -229,7 +232,7 @@
   <li>Master mode, with up to 16 frame slots</li>
   <li>Slave mode, with up to 16 frame slots</li>
   <li>19200/9600 baud rate, or a custom rate (e.g. 10417)</li>
-  <li><b>Optical isolation for LIN</b></li>
+  <li><b>Galvanic isolation between LIN and USB</b> (digital isolator). Functional isolation for 12 / 24 V networks, not safety insulation</li>
   <li>External 4.5 V to 28 V is needed for LIN network</li>
   <li>Device size is 31x18 mm (without USB connector)</li>
   <li>1 kΩ master termination, connected with solder jumper J3 or a jumper on header J5 (close it when the converter is the bus master)</li>
@@ -459,7 +462,7 @@ The converter is detected automatically and works in all three modes:</p>
   <li><b>Slave</b> - simulation of a slave node: publishes its frames from the LDF and receives the master's frames</li>
   <li>LDF signal decoding, graphs and Python scripting, baud rates from 2400 to 20000 (including 10417), classic or enhanced checksum</li>
 </ul>
-<p>uLC support was merged into CANgaroo in November 2026 and will be part of its next release; until then build CANgaroo from the <a href="https://github.com/Schildkroet/CANgaroo">master branch</a>. Firmware 3.8 or newer is recommended.</p>
+<p>uLC support is included since CANgaroo 0.7.1. <a href="https://github.com/Schildkroet/CANgaroo/releases/latest">Download the latest CANgaroo release</a> for Windows (zip) or Linux (AppImage, deb). Firmware 3.8 or newer is recommended.</p>
 
 <h4>AI agents (MCP server)</h4>
 <p><a href="https://pypi.org/project/ucan-lin-mcp/">ucan-lin-mcp</a> is an MCP server that lets an AI agent (Claude, ChatGPT, Copilot and other MCP clients) sniff and reverse-engineer a LIN bus: capture traffic with per-id periods and changing bits, log every data change while you press a button, find the bus speed and checksum type automatically, and decode or encode signals from an LDF file.

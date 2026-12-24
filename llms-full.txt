@@ -24,10 +24,10 @@ with common tooling such as Linux SocketCAN and parts of can-utils.
 
 - LIN 2.2A support (also works with LIN 2.1 and 2.0 nodes)
 - Monitor mode: full frame reception and single-frame transmission
-- Master mode: up to 15 scheduled frame slots
-- Slave mode: up to 15 scheduled frame slots
+- Master mode: up to 16 scheduled frame slots
+- Slave mode: up to 16 scheduled frame slots
 - 19200 / 9600 baud rate selection
-- Optical isolation for the LIN side
+- Galvanic isolation (digital isolator) between LIN and USB
 - External 4.5 to 28 V required to power the LIN transceiver
 - Device size 31 x 18 mm without the USB connector
 - Jumper-selectable 1 kΩ master termination (solder jumper J3 or header J5)
